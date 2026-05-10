@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muhammad Guntur Wijaya · Full Stack Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05060e;
+  --bg2:#080c1a;
+  --bg3:#0b1025;
+  --surface:rgba(255,255,255,0.03);
+  --surface2:rgba(255,255,255,0.06);
+  --b1:rgba(255,255,255,0.06);
+  --b2:rgba(255,255,255,0.12);
+  --b3:rgba(255,255,255,0.22);
+  --txt:#f4f0ff;
+  --txt2:#9892b8;
+  --txt3:#524d6e;
+  --v1:#7c3aed;
+  --v2:#a855f7;
+  --v3:#d8b4fe;
+  --c1:#06b6d4;
+  --c2:#22d3ee;
+  --g1:#10b981;
+  --g2:#34d399;
+  --r1:#f43f5e;
+  --o1:#f97316;
+  --y1:#eab308;
+  --grad-v:linear-gradient(135deg,#7c3aed,#a855f7,#c084fc);
+  --grad-c:linear-gradient(135deg,#0891b2,#06b6d4,#22d3ee);
+  --grad-g:linear-gradient(135deg,#059669,#10b981,#34d399);
+  --grad-fire:linear-gradient(135deg,#7c3aed 0%,#db2777 50%,#f97316 100%);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--bg);color:var(--txt);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:crosshair}
+
+/* ── CUSTOM CURSOR — simple, no delay ── */
+#cursor-ring{
+  position:fixed;
+  width:20px;height:20px;
+  border:2px solid rgba(168,85,247,0.85);
+  border-radius:50%;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .15s,height .15s,border-color .15s;
+  mix-blend-mode:difference;
+}
+#cursor-ring.hover{width:34px;height:34px;border-color:rgba(216,180,254,1)}
+
+/* ── CANVAS PARTICLES ── */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.4rem 3.5rem;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
+nav.scrolled{background:rgba(5,6,14,0.85);backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid var(--b1)}
+.nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.nav-logo-mark{width:32px;height:32px;border-radius:8px;background:var(--grad-v);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fff}
+.nav-logo-text{font-size:.85rem;font-weight:700;letter-spacing:.04em;color:var(--txt)}
+.nav-links{display:flex;gap:2.5rem;list-style:none}
+.nav-links a{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);text-decoration:none;transition:color .25s;position:relative}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--v2);transform:scaleX(0);transition:transform .3s;transform-origin:left}
+.nav-links a:hover{color:var(--v3)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.nav-hire{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--grad-v);border:none;padding:.55rem 1.4rem;border-radius:100px;cursor:pointer;transition:all .3s;box-shadow:0 0 20px rgba(124,58,237,0.4)}
+.nav-hire:hover{box-shadow:0 0 40px rgba(168,85,247,0.6);transform:translateY(-1px)}
+
+/* ── HERO ── */
+#hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 3.5rem;gap:3rem;overflow:hidden}
+.hero-left{position:relative;z-index:2}
+.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem}
+
+.hero-chip{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);padding:.35rem .9rem .35rem .7rem;border-radius:100px;margin-bottom:2rem;opacity:0;animation:up .8s ease .2s both}
+.hero-chip-pulse{width:7px;height:7px;border-radius:50%;background:var(--g1);box-shadow:0 0 12px var(--g1);animation:pulse-dot 2s infinite}
+.hero-chip-txt{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g2)}
+
+/* HERO NAME — clean, no gradient */
+.hero-h1{font-size:clamp(3rem,5vw,5rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:1.5rem;opacity:0;animation:up .9s ease .4s both;color:var(--txt)}
+.hero-h1 .role-line{display:block;font-family:'JetBrains Mono',monospace;font-size:.28em;font-weight:400;letter-spacing:.06em;color:var(--txt3);margin-bottom:.6rem}
+.hero-h1 .name-first{display:block}
+.hero-h1 .name-last{display:block;color:var(--v3)}
+
+.hero-desc{font-size:.9rem;line-height:1.9;color:var(--txt2);max-width:480px;margin-bottom:2.5rem;opacity:0;animation:up .9s ease .6s both;border-left:2px solid rgba(124,58,237,0.5);padding-left:1.2rem}
+
+.hero-btns{display:flex;gap:1rem;opacity:0;animation:up .9s ease .8s both}
+.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--grad-v);color:#fff;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;padding:.9rem 2.2rem;border-radius:100px;cursor:pointer;text-decoration:none;transition:all .3s;box-shadow:0 0 30px rgba(124,58,237,0.4)}
+.btn-primary:hover{box-shadow:0 0 50px rgba(168,85,247,0.6);transform:translateY(-2px)}
+.btn-sec{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--txt);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--b2);padding:.9rem 2.2rem;border-radius:100px;cursor:pointer;text-decoration:none;transition:all .3s}
+.btn-sec:hover{border-color:var(--v2);color:var(--v3);background:rgba(124,58,237,0.1)}
+
+/* Hero Right — Profile Card */
+.profile-card{
+  background:rgba(255,255,255,0.04);
+  border:1px solid var(--b2);
+  border-radius:20px;
+  padding:2.5rem 2rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1.2rem;
+  opacity:0;
+  animation:up .9s ease 1s both;
+  backdrop-filter:blur(12px);
+  min-width:260px;
+}
+.profile-avatar{
+  width:120px;height:120px;border-radius:50%;
+  background:var(--grad-v);
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.8rem;font-weight:800;color:#fff;
+  letter-spacing:-.02em;
+  border:3px solid rgba(168,85,247,0.4);
+  box-shadow:0 0 40px rgba(124,58,237,0.3);
+  flex-shrink:0;
+}
+.profile-name{font-size:1rem;font-weight:700;color:var(--txt);text-align:center;line-height:1.3}
+.profile-role{font-size:.68rem;color:var(--txt3);letter-spacing:.06em;text-align:center;font-family:'JetBrains Mono',monospace}
+.profile-stats{display:flex;gap:1.5rem;margin-top:.5rem}
+.pstat{text-align:center}
+.pstat-val{font-size:1.4rem;font-weight:800;letter-spacing:-.04em;background:var(--grad-v);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.pstat-val.c{background:var(--grad-c);-webkit-background-clip:text;background-clip:text}
+.pstat-val.g{background:var(--grad-g);-webkit-background-clip:text;background-clip:text}
+.pstat-lbl{font-size:.58rem;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-top:.1rem}
+.profile-open{display:inline-flex;align-items:center;gap:.45rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--g2);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .85rem;border-radius:100px}
+.open-dot-sm{width:5px;height:5px;border-radius:50%;background:var(--g1);animation:pulse-dot 1.8s infinite}
+
+.hero-tech-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;opacity:0;animation:fadeIn 1s ease 2s both;z-index:2}
+.hero-tech-scroll span{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)}
+.scroll-arrow{display:flex;flex-direction:column;gap:3px}
+.scroll-arrow div{width:1px;height:10px;background:linear-gradient(to bottom,var(--v2),transparent);animation:scrollPulse 1.5s ease infinite}
+.scroll-arrow div:nth-child(2){animation-delay:.2s}
+.scroll-arrow div:nth-child(3){animation-delay:.4s}
+@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
+
+.blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;animation:blobMove 12s ease-in-out infinite}
+.blob1{width:600px;height:600px;left:-150px;top:-100px;background:rgba(124,58,237,0.12);animation-delay:0s}
+.blob2{width:500px;height:500px;right:-100px;top:20%;background:rgba(6,182,212,0.08);animation-delay:-4s}
+.blob3{width:400px;height:400px;left:30%;bottom:-100px;background:rgba(244,63,94,0.07);animation-delay:-8s}
+@keyframes blobMove{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,30px) scale(0.95)}}
+
+/* SECTION SHARED */
+section{position:relative;z-index:1}
+.section-wrap{padding:7rem 3.5rem}
+.section-wrap.alt{background:var(--bg2)}
+.sec-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--v2);margin-bottom:1rem}
+.sec-tag::before{content:'';width:20px;height:1.5px;background:linear-gradient(to right,var(--v1),var(--v2))}
+.sec-h{font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:4rem;color:var(--txt)}
+.sec-h em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:var(--grad-fire);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+
+/* ── ABOUT ── */
+#about .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.about-text p{font-size:.9rem;line-height:2;color:var(--txt2);margin-bottom:1.2rem}
+.about-text p em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--txt);font-size:1.05em}
+.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.stag{font-size:.65rem;font-weight:600;letter-spacing:.06em;padding:.32rem .85rem;border-radius:100px;border:1px solid var(--b2);color:var(--txt2);transition:all .25s;cursor:default}
+.stag:hover{border-color:var(--v2);color:var(--v3);background:rgba(124,58,237,0.1)}
+.open-status{display:inline-flex;align-items:center;gap:.55rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);color:var(--g2);font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.38rem 1rem;border-radius:100px;margin-top:1.5rem}
+.open-dot{width:6px;height:6px;background:var(--g1);border-radius:50%;box-shadow:0 0 8px var(--g1);animation:pulse-dot 1.8s infinite}
+
+.about-info{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:12px;overflow:hidden}
+.info-cell{background:var(--bg);padding:1.2rem 1.4rem;transition:background .2s}
+.info-cell:hover{background:var(--surface2)}
+.ik{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:.35rem}
+.iv{font-size:.82rem;color:var(--txt2)}
+.iv a{color:var(--v3);text-decoration:none}
+.iv a:hover{text-decoration:underline}
+
+/* ── SKILLS — TAG CLOUD STYLE ── */
+.skills-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:16px;overflow:hidden}
+.sk-panel{background:var(--bg);padding:2.5rem;position:relative;overflow:hidden;transition:background .3s}
+.sk-panel:hover{background:var(--bg3)}
+.sk-panel-accent{position:absolute;top:0;left:0;right:0;height:3px}
+.sk-panel-accent.be{background:var(--grad-v)}
+.sk-panel-accent.fe{background:var(--grad-c)}
+.sk-panel-accent.do{background:var(--grad-g)}
+.sk-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--txt3);margin-bottom:.5rem;letter-spacing:.08em}
+.sk-title{font-size:1rem;font-weight:700;color:var(--txt);margin-bottom:.25rem}
+.sk-sub{font-size:.72rem;color:var(--txt3);margin-bottom:1.8rem}
+.tech-tags{display:flex;flex-wrap:wrap;gap:.5rem}
+.tech-tag{
+  font-size:.68rem;font-weight:600;letter-spacing:.04em;
+  padding:.38rem .9rem;border-radius:100px;
+  border:1px solid;
+  transition:all .25s;cursor:default;
+}
+.be .tech-tag{border-color:rgba(124,58,237,0.35);color:#c4b5fd;background:rgba(124,58,237,0.08)}
+.be .tech-tag:hover{background:rgba(124,58,237,0.18);border-color:rgba(168,85,247,0.6)}
+.fe .tech-tag{border-color:rgba(6,182,212,0.35);color:#67e8f9;background:rgba(6,182,212,0.08)}
+.fe .tech-tag:hover{background:rgba(6,182,212,0.18);border-color:rgba(34,211,238,0.6)}
+.do .tech-tag{border-color:rgba(16,185,129,0.35);color:#6ee7b7;background:rgba(16,185,129,0.08)}
+.do .tech-tag:hover{background:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.6)}
+
+/* ── EXPERIENCE ── */
+.timeline{position:relative;padding-left:2rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--v1),var(--c1),var(--g1),transparent)}
+.exp-card{position:relative;margin-bottom:3rem;opacity:0;transform:translateX(-20px);transition:all .7s ease}
+.exp-card.on{opacity:1;transform:none}
+.exp-card::before{content:'';position:absolute;left:-2rem;top:1.5rem;width:10px;height:10px;border-radius:50%;transform:translateX(-4.5px);border:2px solid var(--bg)}
+.exp-card:nth-child(1)::before{background:var(--v2);box-shadow:0 0 12px var(--v2)}
+.exp-card:nth-child(2)::before{background:var(--c1);box-shadow:0 0 12px var(--c1)}
+.exp-card:nth-child(3)::before{background:var(--g1);box-shadow:0 0 12px var(--g1)}
+.exp-card:nth-child(4)::before{background:var(--o1);box-shadow:0 0 12px var(--o1)}
+.exp-inner{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:2rem 2.2rem;transition:all .3s}
+.exp-inner:hover{border-color:var(--b2);background:var(--bg3)}
+.exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
+.exp-title{font-size:1rem;font-weight:700;color:var(--txt);margin-bottom:.2rem}
+.exp-company{font-size:.78rem;color:var(--txt3)}
+.exp-company em{font-style:italic;font-family:'Instrument Serif',serif;color:var(--txt2)}
+.exp-right{text-align:right}
+.exp-period{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--txt3);margin-bottom:.4rem}
+.exp-badge{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .65rem;border-radius:100px}
+.exp-badge.ft{background:rgba(124,58,237,0.15);color:var(--v3);border:1px solid rgba(124,58,237,0.3)}
+.exp-badge.intern{background:rgba(16,185,129,0.12);color:var(--g2);border:1px solid rgba(16,185,129,0.25)}
+.exp-desc{font-size:.83rem;line-height:1.9;color:var(--txt2);margin-bottom:1.2rem}
+.chips-wrap{display:flex;flex-wrap:wrap;gap:.4rem}
+.chip{font-size:.63rem;font-weight:600;letter-spacing:.04em;padding:.22rem .7rem;border:1px solid var(--b2);color:var(--txt3);border-radius:.25rem;transition:all .2s}
+.chip:hover{border-color:var(--v2);color:var(--v3)}
+
+/* ── PROJECTS ── */
+.proj-layout{display:grid;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:16px;overflow:hidden}
+.proj-layout .row1{display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:var(--b1)}
+.proj-layout .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--b1)}
+.proj-card{background:var(--bg);padding:2.2rem;transition:all .3s;position:relative;overflow:hidden}
+.proj-card:hover{background:var(--bg3)}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
+.proj-card:hover::before{opacity:1}
+.proj-card.feat::before{background:var(--grad-fire)}
+.proj-card:nth-child(2)::before{background:var(--grad-c)}
+.proj-card.r2-1::before{background:var(--grad-g)}
+.proj-card.r2-2::before{background:linear-gradient(135deg,var(--r1),var(--o1))}
+.proj-card.r2-3::before{background:linear-gradient(135deg,var(--y1),var(--g1))}
+.proj-tag{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--txt3);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+.proj-tag::before{content:'';width:12px;height:1px;background:currentColor}
+.proj-title{font-size:1.05rem;font-weight:700;color:var(--txt);margin-bottom:.6rem;letter-spacing:-.02em}
+.proj-title.big{font-size:1.35rem;letter-spacing:-.03em}
+.proj-desc{font-size:.78rem;line-height:1.85;color:var(--txt2);margin-bottom:1.3rem}
+.proj-stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.5rem}
+.proj-links{display:flex;gap:1.2rem}
+.plink{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--v3);display:flex;align-items:center;gap:.3rem;transition:all .2s}
+.plink:hover{color:#fff}
+.plink.dim{color:var(--txt3)}
+.plink.dim:hover{color:var(--txt2)}
+.proj-visual-tag{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
+.visual-glyph{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.vg-v{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3)}
+.vg-c{background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25)}
+.vg-g{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25)}
+.vg-r{background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.25)}
+.vg-y{background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.25)}
+
+/* ── CONTACT ── */
+#contact .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
+.contact-left .big{font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:1.5rem}
+.contact-left .big em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:var(--grad-fire);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.contact-left p{font-size:.87rem;line-height:1.9;color:var(--txt2);margin-bottom:2.5rem}
+.contact-channels{display:flex;flex-direction:column;gap:.6rem}
+.ch{display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--b1);border-radius:10px;padding:1rem 1.2rem;text-decoration:none;transition:all .3s}
+.ch:hover{border-color:var(--b2);background:var(--bg3);transform:translateX(4px)}
+.ch-left{display:flex;align-items:center;gap:.9rem}
+.ch-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
+.ch-icon.em{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.25)}
+.ch-icon.wa{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25)}
+.ch-icon.li{background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25)}
+.ch-icon.gh{background:rgba(255,255,255,0.06);border:1px solid var(--b2)}
+.ch-label{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-bottom:.15rem}
+.ch-val{font-size:.8rem;color:var(--txt2)}
+.ch:hover .ch-val{color:var(--txt)}
+.ch-arr{color:var(--txt3);font-size:.85rem;transition:all .3s}
+.ch:hover .ch-arr{color:var(--v3);transform:translateX(4px)}
+
+.form-box{background:var(--bg2);border:1px solid var(--b1);border-radius:16px;padding:2.5rem}
+.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
+.fg label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)}
+.fg input,.fg textarea,.fg select{background:var(--bg);border:1px solid var(--b1);padding:.8rem 1rem;font-family:'Syne',sans-serif;font-size:.82rem;color:var(--txt);outline:none;border-radius:8px;transition:all .25s;resize:none;width:100%}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--txt3)}
+.fg input:focus,.fg textarea:focus{border-color:rgba(124,58,237,0.5);box-shadow:0 0 0 3px rgba(124,58,237,0.1)}
+.fg textarea{min-height:110px}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.btn-send{width:100%;background:var(--grad-v);color:#fff;font-family:'Syne',sans-serif;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.95rem;border-radius:100px;cursor:pointer;transition:all .3s;box-shadow:0 0 24px rgba(124,58,237,0.35);margin-top:.5rem}
+.btn-send:hover{box-shadow:0 0 50px rgba(168,85,247,0.55);transform:translateY(-1px)}
+
+/* ── FOOTER ── */
+footer{background:var(--bg);border-top:1px solid var(--b1);padding:2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
+.footer-brand{font-size:.8rem;color:var(--txt3)}
+.footer-brand span{color:var(--v3);font-weight:600}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--v3)}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rev.on{opacity:1;transform:none}
+
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes pulse-dot{0%,100%{box-shadow:0 0 8px currentColor}50%{box-shadow:0 0 20px currentColor,0 0 40px currentColor}}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  nav{padding:1rem 1.5rem}
+  .nav-links,.nav-hire{display:none}
+  #hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;min-height:auto}
+  .hero-right{display:none}
+  .section-wrap{padding:5rem 1.5rem}
+  #about .about-layout,.contact-layout,#contact .contact-layout{grid-template-columns:1fr;gap:3rem}
+  .skills-bento{grid-template-columns:1fr}
+  .proj-layout .row1,.proj-layout .row2{grid-template-columns:1fr}
+  .about-info{grid-template-columns:1fr}
+  .form-row{grid-template-columns:1fr}
+  footer{padding:1.5rem;flex-direction:column;gap:1rem;text-align:center}
+  #cursor-ring{display:none}
+  body{cursor:auto}
+  a,button{cursor:pointer}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR — simple no-lag ring -->
+<div id="cursor-ring"></div>
+
+<!-- PARTICLES -->
+<canvas id="particles"></canvas>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-mark">GW</div>
+    <span class="nav-logo-text">Muhammad Guntur Wijaya</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Tentang</a></li>
+    <li><a href="#skills">Keahlian</a></li>
+    <li><a href="#experience">Pengalaman</a></li>
+    <li><a href="#projects">Proyek</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <button class="nav-hire" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="blob blob1"></div>
+  <div class="blob blob2"></div>
+  <div class="blob blob3"></div>
+
+  <div class="hero-left">
+    <div class="hero-chip">
+      <div class="hero-chip-pulse"></div>
+      <span class="hero-chip-txt">Open to Work</span>
+    </div>
+    <h1 class="hero-h1">
+      <span class="role-line">// Full Stack Engineer</span>
+      <span class="name-first">Muhammad Guntur</span>
+      <span class="name-last">Wijaya</span>
+    </h1>
+    <p class="hero-desc">Software engineer dengan 4+ tahun pengalaman membangun aplikasi yang beneran dipakai orang — dari arsitektur backend yang solid sampai UI yang bikin orang betah.</p>
+    <div class="hero-btns">
+      <a href="cv-guntur.pdf" download class="btn-primary">Download CV ↓</a>
+      <a href="#contact" class="btn-sec">Bicara Langsung</a>
+    </div>
+  </div>
+
+  <!-- Hero Right — Profile Card -->
+  <div class="hero-right">
+    <div class="profile-card">
+      <div class="profile-avatar">GW</div>
+      <div class="profile-name">Muhammad Guntur Wijaya</div>
+      <div class="profile-role">Full Stack Engineer · Malang, ID</div>
+      <div class="profile-stats">
+        <div class="pstat">
+          <div class="pstat-val">4+</div>
+          <div class="pstat-lbl">Tahun</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val c">30+</div>
+          <div class="pstat-lbl">Proyek</div>
+        </div>
+        <div class="pstat">
+          <div class="pstat-val g">15+</div>
+          <div class="pstat-lbl">Klien</div>
+        </div>
+      </div>
+      <div class="profile-open">
+        <div class="open-dot-sm"></div>
+        Open to Work
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-tech-scroll">
+    <span>Scroll</span>
+    <div class="scroll-arrow">
+      <div></div><div></div><div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="section-wrap alt">
+  <div class="sec-tag rev">Tentang Saya</div>
+  <div class="about-layout">
+    <div class="about-text rev">
+      <p>Halo, saya <em>Muhammad Guntur Wijaya</em> — Full Stack Engineer berbasis di Malang, Jawa Timur. Saya suka membangun produk digital dari nol sampai siap dipakai orang banyak.</p>
+      <p>Di sisi <em>backend</em>, saya jago desain RESTful API, microservices, dan database yang efisien. Di sisi <em>frontend</em>, saya bikin pengalaman user yang smooth dan modern dengan React dan ekosistemnya.</p>
+      <p>Kode yang bagus buat saya bukan cuma soal jalan — tapi soal keterbacaan, keterpeliharaan, dan kebanggaan. Setiap baris yang saya tulis punya alasan.</p>
+      <div class="skill-tags">
+        <span class="stag">Clean Architecture</span>
+        <span class="stag">Problem Solver</span>
+        <span class="stag">Agile / Scrum</span>
+        <span class="stag">Open Source</span>
+        <span class="stag">Continuous Learning</span>
+        <span class="stag">Team Player</span>
+      </div>
+      <div class="open-status">
+        <div class="open-dot"></div>
+        Terbuka untuk Full Time &amp; Freelance
+      </div>
+    </div>
+    <div class="about-info rev">
+      <div class="info-cell"><div class="ik">Nama</div><div class="iv">Muhammad Guntur Wijaya</div></div>
+      <div class="info-cell"><div class="ik">Lokasi</div><div class="iv">Malang, Jawa Timur</div></div>
+      <div class="info-cell"><div class="ik">Email</div><div class="iv"><a href="mailto:guntur@example.com">guntur@example.com</a></div></div>
+      <div class="info-cell"><div class="ik">WhatsApp</div><div class="iv">+62 812-3456-789</div></div>
+      <div class="info-cell"><div class="ik">GitHub</div><div class="iv"><a href="#">github.com/gunturwijaya</a></div></div>
+      <div class="info-cell"><div class="ik">LinkedIn</div><div class="iv"><a href="#">linkedin.com/in/gunturwijaya</a></div></div>
+      <div class="info-cell"><div class="ik">Pendidikan</div><div class="iv">S1 Teknik Informatika, UB</div></div>
+      <div class="info-cell"><div class="ik">Bahasa</div><div class="iv">Indonesia, English</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="section-wrap">
+  <div class="sec-tag rev">Keahlian</div>
+  <h2 class="sec-h rev">Stack <em>Teknologi</em></h2>
+  <div class="skills-bento rev">
+    <div class="sk-panel be">
+      <div class="sk-panel-accent be"></div>
+      <div class="sk-num">01 / BACKEND</div>
+      <div class="sk-title">Backend Engineering</div>
+      <div class="sk-sub">Server · API · Business Logic</div>
+      <div class="tech-tags">
+        <span class="tech-tag">Node.js</span>
+        <span class="tech-tag">Express.js</span>
+        <span class="tech-tag">Laravel</span>
+        <span class="tech-tag">PHP</span>
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">FastAPI</span>
+        <span class="tech-tag">REST API</span>
+        <span class="tech-tag">GraphQL</span>
+        <span class="tech-tag">Go</span>
+        <span class="tech-tag">Gin</span>
+        <span class="tech-tag">Microservices</span>
+        <span class="tech-tag">WebSockets</span>
+      </div>
+    </div>
+    <div class="sk-panel fe">
+      <div class="sk-panel-accent fe"></div>
+      <div class="sk-num">02 / FRONTEND</div>
+      <div class="sk-title">Frontend Engineering</div>
+      <div class="sk-sub">UI · UX · Interaction</div>
+      <div class="tech-tags">
+        <span class="tech-tag">React.js</span>
+        <span class="tech-tag">Next.js</span>
+        <span class="tech-tag">TypeScript</span>
+        <span class="tech-tag">Vue.js</span>
+        <span class="tech-tag">Nuxt.js</span>
+        <span class="tech-tag">Tailwind CSS</span>
+        <span class="tech-tag">HTML5</span>
+        <span class="tech-tag">CSS3</span>
+        <span class="tech-tag">React Native</span>
+        <span class="tech-tag">Vite</span>
+        <span class="tech-tag">Zustand</span>
+        <span class="tech-tag">Framer Motion</span>
+      </div>
+    </div>
+    <div class="sk-panel do">
+      <div class="sk-panel-accent do"></div>
+      <div class="sk-num">03 / DEVOPS</div>
+      <div class="sk-title">Database &amp; DevOps</div>
+      <div class="sk-sub">Data · Infrastructure · Cloud</div>
+      <div class="tech-tags">
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">MySQL</span>
+        <span class="tech-tag">MongoDB</span>
+        <span class="tech-tag">Redis</span>
+        <span class="tech-tag">Docker</span>
+        <span class="tech-tag">Kubernetes</span>
+        <span class="tech-tag">AWS</span>
+        <span class="tech-tag">GCP</span>
+        <span class="tech-tag">GitHub Actions</span>
+        <span class="tech-tag">CI/CD</span>
+        <span class="tech-tag">Linux</span>
+        <span class="tech-tag">Nginx</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="section-wrap alt">
+  <div class="sec-tag rev">Pengalaman</div>
+  <h2 class="sec-h rev">Rekam Jejak <em>Profesional</em></h2>
+  <div class="timeline">
+    <div class="exp-card">
+      <div class="exp-inner">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title">Senior Full Stack Engineer</div>
+            <div class="exp-company">PT. Digital Nusantara Teknologi — <em>Malang, Jawa Timur</em></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-period">2023 — Sekarang</div>
+            <span class="exp-badge ft">Full Time</span>
+          </div>
+        </div>
+        <div class="exp-desc">Memimpin pengembangan platform SaaS berbasis microservices yang melayani 50.000+ pengguna aktif. Bertanggung jawab atas arsitektur API, optimasi database, dan dashboard analitik real-time. Memimpin tim 5 engineer.</div>
+        <div class="chips-wrap"><span class="chip">Node.js</span><span class="chip">React.js</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Redis</span></div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-inner">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title">Backend Engineer</div>
+            <div class="exp-company">Startup Fintech — <em>Surabaya (Remote)</em></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-period">2022 — 2023</div>
+            <span class="exp-badge ft">Full Time</span>
+          </div>
+        </div>
+        <div class="exp-desc">Membangun sistem payment gateway yang memproses 10.000+ transaksi per hari. Mengintegrasikan Midtrans, Xendit, dan DANA dengan enkripsi end-to-end berlapis.</div>
+        <div class="chips-wrap"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">RabbitMQ</span><span class="chip">Kubernetes</span></div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-inner">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title">Frontend Developer</div>
+            <div class="exp-company">CV. Kreatif Digital — <em>Malang</em></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-period">2021 — 2022</div>
+            <span class="exp-badge ft">Full Time</span>
+          </div>
+        </div>
+        <div class="exp-desc">Mengembangkan web apps untuk klien e-commerce dan UMKM lokal. Fokus performa, SEO, aksesibilitas. Google PageSpeed Score rata-rata 90+ di semua project.</div>
+        <div class="chips-wrap"><span class="chip">Vue.js</span><span class="chip">Nuxt.js</span><span class="chip">Tailwind</span><span class="chip">WordPress</span></div>
+      </div>
+    </div>
+    <div class="exp-card">
+      <div class="exp-inner">
+        <div class="exp-top">
+          <div>
+            <div class="exp-title">Web Developer Intern</div>
+            <div class="exp-company">Dinas Kominfo Kota Malang — <em>Malang</em></div>
+          </div>
+          <div class="exp-right">
+            <div class="exp-period">2020 — 2021</div>
+            <span class="exp-badge intern">Magang</span>
+          </div>
+        </div>
+        <div class="exp-desc">Membantu pembangunan aplikasi pengaduan masyarakat berbasis web dan mobile yang digunakan ribuan warga kota. Sistem informasi internal pemerintahan.</div>
+        <div class="chips-wrap"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Bootstrap</span><span class="chip">jQuery</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="section-wrap">
+  <div class="sec-tag rev">Proyek Unggulan</div>
+  <h2 class="sec-h rev">Yang Sudah Saya <em>Bangun</em></h2>
+  <div class="proj-layout rev">
+    <div class="row1">
+      <div class="proj-card feat">
+        <div class="proj-tag">Featured</div>
+        <div class="proj-visual-tag">
+          <div class="visual-glyph vg-v">💳</div>
+          <div class="proj-title big">NusaPay — Payment Gateway</div>
+        </div>
+        <div class="proj-desc">Platform payment gateway lokal untuk UMKM Indonesia dengan 15+ metode pembayaran. Memproses 500 juta rupiah+ transaksi per bulan, uptime 99.9%. Dipakai ribuan merchant aktif.</div>
+        <div class="proj-stack"><span class="chip">Laravel</span><span class="chip">Vue.js</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">AWS EC2</span></div>
+        <div class="proj-links"><a href="#" class="plink">Live Demo →</a><a href="#" class="plink dim">GitHub</a></div>
+      </div>
+      <div class="proj-card">
+        <div class="proj-tag">02</div>
+        <div class="proj-visual-tag">
+          <div class="visual-glyph vg-c">📦</div>
+          <div class="proj-title">StokPintar — Inventory SaaS</div>
+        </div>
+        <div class="proj-desc">Manajemen stok cloud untuk retail. Multi-gudang, laporan real-time, integrasi marketplace.</div>
+        <div class="proj-stack"><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Chart.js</span></div>
+        <div class="proj-links"><a href="#" class="plink">Live Demo →</a><a href="#" class="plink dim">GitHub</a></div>
+      </div>
+    </div>
+    <div class="row2">
+      <div class="proj-card r2-1">
+        <div class="proj-tag">03</div>
+        <div class="proj-visual-tag">
+          <div class="visual-glyph vg-g">💬</div>
+          <div class="proj-title">ChatKita</div>
+        </div>
+        <div class="proj-desc">Real-time messaging dengan enkripsi e2e. 1000+ koneksi simultan.</div>
+        <div class="proj-stack"><span class="chip">Socket.io</span><span class="chip">React</span><span class="chip">Redis</span></div>
+        <div class="proj-links"><a href="#" class="plink">Demo →</a></div>
+      </div>
+      <div class="proj-card r2-2">
+        <div class="proj-tag">04</div>
+        <div class="proj-visual-tag">
+          <div class="visual-glyph vg-r">🏙️</div>
+          <div class="proj-title">LaporKota</div>
+        </div>
+        <div class="proj-desc">Platform pengaduan masyarakat dengan tiket otomatis dan status real-time.</div>
+        <div class="proj-stack"><span class="chip">Laravel</span><span class="chip">React Native</span><span class="chip">FCM</span></div>
+        <div class="proj-links"><a href="#" class="plink">Detail →</a></div>
+      </div>
+      <div class="proj-card r2-3">
+        <div class="proj-tag">05</div>
+        <div class="proj-visual-tag">
+          <div class="visual-glyph vg-y">📊</div>
+          <div class="proj-title">DataViz</div>
+        </div>
+        <div class="proj-desc">Dashboard analitik bisnis dengan visualisasi interaktif dan multi-sumber data.</div>
+        <div class="proj-stack"><span class="chip">React</span><span class="chip">D3.js</span><span class="chip">FastAPI</span></div>
+        <div class="proj-links"><a href="#" class="plink">Demo →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section-wrap alt">
+  <div class="sec-tag rev">Kontak</div>
+  <div class="contact-layout rev">
+    <div class="contact-left">
+      <p class="big">Mari bangun sesuatu yang<br><em>bermakna</em> bersama.</p>
+      <p>Punya proyek menarik? Butuh engineer untuk tim Anda? Atau sekadar ingin berdiskusi soal teknologi? Saya selalu terbuka.</p>
+      <div class="contact-channels">
+        <a href="mailto:guntur@example.com" class="ch">
+          <div class="ch-left">
+            <div class="ch-icon em">✉️</div>
+            <div><div class="ch-label">Email</div><div class="ch-val">guntur@example.com</div></div>
+          </div>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="https://wa.me/628123456789" class="ch">
+          <div class="ch-left">
+            <div class="ch-icon wa">💬</div>
+            <div><div class="ch-label">WhatsApp</div><div class="ch-val">+62 812-3456-789</div></div>
+          </div>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#" class="ch">
+          <div class="ch-left">
+            <div class="ch-icon li">🔗</div>
+            <div><div class="ch-label">LinkedIn</div><div class="ch-val">linkedin.com/in/gunturwijaya</div></div>
+          </div>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#" class="ch">
+          <div class="ch-left">
+            <div class="ch-icon gh">⌥</div>
+            <div><div class="ch-label">GitHub</div><div class="ch-val">github.com/gunturwijaya</div></div>
+          </div>
+          <span class="ch-arr">→</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <div class="form-box">
+        <div class="form-row">
+          <div class="fg"><label>Nama</label><input type="text" placeholder="Budi Santoso"></div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="budi@email.com"></div>
+        </div>
+        <div class="fg"><label>Topik</label><input type="text" placeholder="Freelance / Job Offer / Kolaborasi"></div>
+        <div class="fg"><label>Pesan</label><textarea placeholder="Ceritakan proyek atau peluang yang Anda miliki..."></textarea></div>
+        <button class="btn-send">Kirim Pesan →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-brand">&copy; 2025 <span>Muhammad Guntur Wijaya</span> &mdash; Malang, Indonesia</span>
+  <div class="footer-links">
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Resume PDF</a>
+  </div>
+</footer>
+
+<script>
+/* ── CURSOR — no lag, directly follows mouse ── */
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  ring.style.left = e.clientX + 'px';
+  ring.style.top  = e.clientY + 'px';
+});
+document.querySelectorAll('a,button').forEach(el => {
+  el.addEventListener('mouseenter', () => ring.classList.add('hover'));
+  el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
+});
+
+/* ── PARTICLES ── */
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W, H, particles = [];
+function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+resize(); window.addEventListener('resize', resize);
+const COLS = ['rgba(124,58,237,','rgba(6,182,212,','rgba(244,63,94,','rgba(16,185,129,','rgba(168,85,247,'];
+class Particle {
+  constructor(){ this.reset(); }
+  reset(){
+    this.x = Math.random()*W; this.y = Math.random()*H;
+    this.vx = (Math.random()-.5)*.3; this.vy = (Math.random()-.5)*.3;
+    this.r = Math.random()*1.5+.3;
+    this.col = COLS[Math.floor(Math.random()*COLS.length)];
+    this.life = Math.random(); this.speed = Math.random()*.006+.002;
+  }
+  update(){
+    this.x += this.vx; this.y += this.vy; this.life += this.speed;
+    if(this.life > 1) this.reset();
+    if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
+  }
+  draw(){
+    const a = Math.sin(this.life*Math.PI)*.7;
+    ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
+    ctx.fillStyle = this.col+a+')'; ctx.fill();
+  }
+}
+for(let i=0;i<120;i++) particles.push(new Particle());
+function animParticles(){
+  ctx.clearRect(0,0,W,H);
+  particles.forEach((p,i)=>{
+    particles.slice(i+1).forEach(q=>{
+      const d = Math.hypot(p.x-q.x, p.y-q.y);
+      if(d<90){
+        ctx.strokeStyle = `rgba(124,58,237,${(1-d/90)*.15})`;
+        ctx.lineWidth = .5;
+        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+      }
+    });
+    p.update(); p.draw();
+  });
+  requestAnimationFrame(animParticles);
+}
+animParticles();
+
+/* ── NAV SCROLL ── */
+const navEl = document.getElementById('nav');
+window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', scrollY > 60));
+
+/* ── REVEAL ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(!e.isIntersecting) return;
+    e.target.classList.add('on');
+  });
+}, {threshold:.06});
+document.querySelectorAll('.rev,.exp-card').forEach(el => obs.observe(el));
+
+document.querySelectorAll('.about-layout > *').forEach((el,i) => el.style.transitionDelay = i*.15+'s');
+document.querySelectorAll('.contact-layout > *').forEach((el,i) => el.style.transitionDelay = i*.15+'s');
+</script>
+</body>
+</html>
