@@ -1,774 +1,3352 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Guntur Wijaya · Full Stack Engineer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#05060e;
-  --bg2:#080c1a;
-  --bg3:#0b1025;
-  --surface:rgba(255,255,255,0.03);
-  --surface2:rgba(255,255,255,0.06);
-  --b1:rgba(255,255,255,0.06);
-  --b2:rgba(255,255,255,0.12);
-  --b3:rgba(255,255,255,0.22);
-  --txt:#f4f0ff;
-  --txt2:#9892b8;
-  --txt3:#524d6e;
-  --v1:#7c3aed;
-  --v2:#a855f7;
-  --v3:#d8b4fe;
-  --c1:#06b6d4;
-  --c2:#22d3ee;
-  --g1:#10b981;
-  --g2:#34d399;
-  --r1:#f43f5e;
-  --o1:#f97316;
-  --y1:#eab308;
-  --grad-v:linear-gradient(135deg,#7c3aed,#a855f7,#c084fc);
-  --grad-c:linear-gradient(135deg,#0891b2,#06b6d4,#22d3ee);
-  --grad-g:linear-gradient(135deg,#059669,#10b981,#34d399);
-  --grad-fire:linear-gradient(135deg,#7c3aed 0%,#db2777 50%,#f97316 100%);
-}
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;font-size:16px}
-body{background:var(--bg);color:var(--txt);font-family:'Syne',sans-serif;overflow-x:hidden;cursor:crosshair}
-
-/* ── CUSTOM CURSOR — simple, no delay ── */
-#cursor-ring{
-  position:fixed;
-  width:20px;height:20px;
-  border:2px solid rgba(168,85,247,0.85);
-  border-radius:50%;
-  pointer-events:none;
-  z-index:9999;
-  transform:translate(-50%,-50%);
-  transition:width .15s,height .15s,border-color .15s;
-  mix-blend-mode:difference;
-}
-#cursor-ring.hover{width:34px;height:34px;border-color:rgba(216,180,254,1)}
-
-/* ── CANVAS PARTICLES ── */
-#particles{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.6}
-
-/* ── NAV ── */
-nav{position:fixed;top:0;left:0;right:0;z-index:500;padding:1.4rem 3.5rem;display:flex;justify-content:space-between;align-items:center;transition:all .4s}
-nav.scrolled{background:rgba(5,6,14,0.85);backdrop-filter:blur(24px) saturate(1.5);border-bottom:1px solid var(--b1)}
-.nav-logo{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.nav-logo-mark{width:32px;height:32px;border-radius:8px;background:var(--grad-v);display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:800;color:#fff}
-.nav-logo-text{font-size:.85rem;font-weight:700;letter-spacing:.04em;color:var(--txt)}
-.nav-links{display:flex;gap:2.5rem;list-style:none}
-.nav-links a{font-size:.7rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);text-decoration:none;transition:color .25s;position:relative}
-.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--v2);transform:scaleX(0);transition:transform .3s;transform-origin:left}
-.nav-links a:hover{color:var(--v3)}
-.nav-links a:hover::after{transform:scaleX(1)}
-.nav-hire{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;background:var(--grad-v);border:none;padding:.55rem 1.4rem;border-radius:100px;cursor:pointer;transition:all .3s;box-shadow:0 0 20px rgba(124,58,237,0.4)}
-.nav-hire:hover{box-shadow:0 0 40px rgba(168,85,247,0.6);transform:translateY(-1px)}
-
-/* ── HERO ── */
-#hero{position:relative;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 3.5rem;gap:3rem;overflow:hidden}
-.hero-left{position:relative;z-index:2}
-.hero-right{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem}
-
-.hero-chip{display:inline-flex;align-items:center;gap:.5rem;border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.08);padding:.35rem .9rem .35rem .7rem;border-radius:100px;margin-bottom:2rem;opacity:0;animation:up .8s ease .2s both}
-.hero-chip-pulse{width:7px;height:7px;border-radius:50%;background:var(--g1);box-shadow:0 0 12px var(--g1);animation:pulse-dot 2s infinite}
-.hero-chip-txt{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--g2)}
-
-/* HERO NAME — clean, no gradient */
-.hero-h1{font-size:clamp(3rem,5vw,5rem);font-weight:800;line-height:1;letter-spacing:-.04em;margin-bottom:1.5rem;opacity:0;animation:up .9s ease .4s both;color:var(--txt)}
-.hero-h1 .role-line{display:block;font-family:'JetBrains Mono',monospace;font-size:.28em;font-weight:400;letter-spacing:.06em;color:var(--txt3);margin-bottom:.6rem}
-.hero-h1 .name-first{display:block}
-.hero-h1 .name-last{display:block;color:var(--v3)}
-
-.hero-desc{font-size:.9rem;line-height:1.9;color:var(--txt2);max-width:480px;margin-bottom:2.5rem;opacity:0;animation:up .9s ease .6s both;border-left:2px solid rgba(124,58,237,0.5);padding-left:1.2rem}
-
-.hero-btns{display:flex;gap:1rem;opacity:0;animation:up .9s ease .8s both}
-.btn-primary{display:inline-flex;align-items:center;gap:.5rem;background:var(--grad-v);color:#fff;font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:none;padding:.9rem 2.2rem;border-radius:100px;cursor:pointer;text-decoration:none;transition:all .3s;box-shadow:0 0 30px rgba(124,58,237,0.4)}
-.btn-primary:hover{box-shadow:0 0 50px rgba(168,85,247,0.6);transform:translateY(-2px)}
-.btn-sec{display:inline-flex;align-items:center;gap:.5rem;background:transparent;color:var(--txt);font-family:'Syne',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--b2);padding:.9rem 2.2rem;border-radius:100px;cursor:pointer;text-decoration:none;transition:all .3s}
-.btn-sec:hover{border-color:var(--v2);color:var(--v3);background:rgba(124,58,237,0.1)}
-
-/* Hero Right — Profile Card */
-.profile-card{
-  background:rgba(255,255,255,0.04);
-  border:1px solid var(--b2);
-  border-radius:20px;
-  padding:2.5rem 2rem;
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  gap:1.2rem;
-  opacity:0;
-  animation:up .9s ease 1s both;
-  backdrop-filter:blur(12px);
-  min-width:260px;
-}
-.profile-avatar{
-  width:120px;height:120px;border-radius:50%;
-  background:var(--grad-v);
-  display:flex;align-items:center;justify-content:center;
-  font-size:2.8rem;font-weight:800;color:#fff;
-  letter-spacing:-.02em;
-  border:3px solid rgba(168,85,247,0.4);
-  box-shadow:0 0 40px rgba(124,58,237,0.3);
-  flex-shrink:0;
-}
-.profile-name{font-size:1rem;font-weight:700;color:var(--txt);text-align:center;line-height:1.3}
-.profile-role{font-size:.68rem;color:var(--txt3);letter-spacing:.06em;text-align:center;font-family:'JetBrains Mono',monospace}
-.profile-stats{display:flex;gap:1.5rem;margin-top:.5rem}
-.pstat{text-align:center}
-.pstat-val{font-size:1.4rem;font-weight:800;letter-spacing:-.04em;background:var(--grad-v);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.pstat-val.c{background:var(--grad-c);-webkit-background-clip:text;background-clip:text}
-.pstat-val.g{background:var(--grad-g);-webkit-background-clip:text;background-clip:text}
-.pstat-lbl{font-size:.58rem;color:var(--txt3);letter-spacing:.06em;text-transform:uppercase;margin-top:.1rem}
-.profile-open{display:inline-flex;align-items:center;gap:.45rem;background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--g2);font-size:.6rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.3rem .85rem;border-radius:100px}
-.open-dot-sm{width:5px;height:5px;border-radius:50%;background:var(--g1);animation:pulse-dot 1.8s infinite}
-
-.hero-tech-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:.8rem;opacity:0;animation:fadeIn 1s ease 2s both;z-index:2}
-.hero-tech-scroll span{font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)}
-.scroll-arrow{display:flex;flex-direction:column;gap:3px}
-.scroll-arrow div{width:1px;height:10px;background:linear-gradient(to bottom,var(--v2),transparent);animation:scrollPulse 1.5s ease infinite}
-.scroll-arrow div:nth-child(2){animation-delay:.2s}
-.scroll-arrow div:nth-child(3){animation-delay:.4s}
-@keyframes scrollPulse{0%,100%{opacity:.3}50%{opacity:1}}
-
-.blob{position:absolute;border-radius:50%;filter:blur(100px);pointer-events:none;animation:blobMove 12s ease-in-out infinite}
-.blob1{width:600px;height:600px;left:-150px;top:-100px;background:rgba(124,58,237,0.12);animation-delay:0s}
-.blob2{width:500px;height:500px;right:-100px;top:20%;background:rgba(6,182,212,0.08);animation-delay:-4s}
-.blob3{width:400px;height:400px;left:30%;bottom:-100px;background:rgba(244,63,94,0.07);animation-delay:-8s}
-@keyframes blobMove{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.05)}66%{transform:translate(-20px,30px) scale(0.95)}}
-
-/* SECTION SHARED */
-section{position:relative;z-index:1}
-.section-wrap{padding:7rem 3.5rem}
-.section-wrap.alt{background:var(--bg2)}
-.sec-tag{display:inline-flex;align-items:center;gap:.6rem;font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--v2);margin-bottom:1rem}
-.sec-tag::before{content:'';width:20px;height:1.5px;background:linear-gradient(to right,var(--v1),var(--v2))}
-.sec-h{font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1;margin-bottom:4rem;color:var(--txt)}
-.sec-h em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:var(--grad-fire);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-
-/* ── ABOUT ── */
-#about .about-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.about-text p{font-size:.9rem;line-height:2;color:var(--txt2);margin-bottom:1.2rem}
-.about-text p em{font-family:'Instrument Serif',serif;font-style:italic;color:var(--txt);font-size:1.05em}
-.skill-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
-.stag{font-size:.65rem;font-weight:600;letter-spacing:.06em;padding:.32rem .85rem;border-radius:100px;border:1px solid var(--b2);color:var(--txt2);transition:all .25s;cursor:default}
-.stag:hover{border-color:var(--v2);color:var(--v3);background:rgba(124,58,237,0.1)}
-.open-status{display:inline-flex;align-items:center;gap:.55rem;background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);color:var(--g2);font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.38rem 1rem;border-radius:100px;margin-top:1.5rem}
-.open-dot{width:6px;height:6px;background:var(--g1);border-radius:50%;box-shadow:0 0 8px var(--g1);animation:pulse-dot 1.8s infinite}
-
-.about-info{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:12px;overflow:hidden}
-.info-cell{background:var(--bg);padding:1.2rem 1.4rem;transition:background .2s}
-.info-cell:hover{background:var(--surface2)}
-.ik{font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3);margin-bottom:.35rem}
-.iv{font-size:.82rem;color:var(--txt2)}
-.iv a{color:var(--v3);text-decoration:none}
-.iv a:hover{text-decoration:underline}
-
-/* ── SKILLS — TAG CLOUD STYLE ── */
-.skills-bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:16px;overflow:hidden}
-.sk-panel{background:var(--bg);padding:2.5rem;position:relative;overflow:hidden;transition:background .3s}
-.sk-panel:hover{background:var(--bg3)}
-.sk-panel-accent{position:absolute;top:0;left:0;right:0;height:3px}
-.sk-panel-accent.be{background:var(--grad-v)}
-.sk-panel-accent.fe{background:var(--grad-c)}
-.sk-panel-accent.do{background:var(--grad-g)}
-.sk-num{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--txt3);margin-bottom:.5rem;letter-spacing:.08em}
-.sk-title{font-size:1rem;font-weight:700;color:var(--txt);margin-bottom:.25rem}
-.sk-sub{font-size:.72rem;color:var(--txt3);margin-bottom:1.8rem}
-.tech-tags{display:flex;flex-wrap:wrap;gap:.5rem}
-.tech-tag{
-  font-size:.68rem;font-weight:600;letter-spacing:.04em;
-  padding:.38rem .9rem;border-radius:100px;
-  border:1px solid;
-  transition:all .25s;cursor:default;
-}
-.be .tech-tag{border-color:rgba(124,58,237,0.35);color:#c4b5fd;background:rgba(124,58,237,0.08)}
-.be .tech-tag:hover{background:rgba(124,58,237,0.18);border-color:rgba(168,85,247,0.6)}
-.fe .tech-tag{border-color:rgba(6,182,212,0.35);color:#67e8f9;background:rgba(6,182,212,0.08)}
-.fe .tech-tag:hover{background:rgba(6,182,212,0.18);border-color:rgba(34,211,238,0.6)}
-.do .tech-tag{border-color:rgba(16,185,129,0.35);color:#6ee7b7;background:rgba(16,185,129,0.08)}
-.do .tech-tag:hover{background:rgba(16,185,129,0.18);border-color:rgba(52,211,153,0.6)}
-
-/* ── EXPERIENCE ── */
-.timeline{position:relative;padding-left:2rem}
-.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--v1),var(--c1),var(--g1),transparent)}
-.exp-card{position:relative;margin-bottom:3rem;opacity:0;transform:translateX(-20px);transition:all .7s ease}
-.exp-card.on{opacity:1;transform:none}
-.exp-card::before{content:'';position:absolute;left:-2rem;top:1.5rem;width:10px;height:10px;border-radius:50%;transform:translateX(-4.5px);border:2px solid var(--bg)}
-.exp-card:nth-child(1)::before{background:var(--v2);box-shadow:0 0 12px var(--v2)}
-.exp-card:nth-child(2)::before{background:var(--c1);box-shadow:0 0 12px var(--c1)}
-.exp-card:nth-child(3)::before{background:var(--g1);box-shadow:0 0 12px var(--g1)}
-.exp-card:nth-child(4)::before{background:var(--o1);box-shadow:0 0 12px var(--o1)}
-.exp-inner{background:var(--bg2);border:1px solid var(--b1);border-radius:12px;padding:2rem 2.2rem;transition:all .3s}
-.exp-inner:hover{border-color:var(--b2);background:var(--bg3)}
-.exp-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem;flex-wrap:wrap;gap:.5rem}
-.exp-title{font-size:1rem;font-weight:700;color:var(--txt);margin-bottom:.2rem}
-.exp-company{font-size:.78rem;color:var(--txt3)}
-.exp-company em{font-style:italic;font-family:'Instrument Serif',serif;color:var(--txt2)}
-.exp-right{text-align:right}
-.exp-period{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:var(--txt3);margin-bottom:.4rem}
-.exp-badge{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.22rem .65rem;border-radius:100px}
-.exp-badge.ft{background:rgba(124,58,237,0.15);color:var(--v3);border:1px solid rgba(124,58,237,0.3)}
-.exp-badge.intern{background:rgba(16,185,129,0.12);color:var(--g2);border:1px solid rgba(16,185,129,0.25)}
-.exp-desc{font-size:.83rem;line-height:1.9;color:var(--txt2);margin-bottom:1.2rem}
-.chips-wrap{display:flex;flex-wrap:wrap;gap:.4rem}
-.chip{font-size:.63rem;font-weight:600;letter-spacing:.04em;padding:.22rem .7rem;border:1px solid var(--b2);color:var(--txt3);border-radius:.25rem;transition:all .2s}
-.chip:hover{border-color:var(--v2);color:var(--v3)}
-
-/* ── PROJECTS ── */
-.proj-layout{display:grid;gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:16px;overflow:hidden}
-.proj-layout .row1{display:grid;grid-template-columns:1.4fr 1fr;gap:1px;background:var(--b1)}
-.proj-layout .row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--b1)}
-.proj-card{background:var(--bg);padding:2.2rem;transition:all .3s;position:relative;overflow:hidden}
-.proj-card:hover{background:var(--bg3)}
-.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
-.proj-card:hover::before{opacity:1}
-.proj-card.feat::before{background:var(--grad-fire)}
-.proj-card:nth-child(2)::before{background:var(--grad-c)}
-.proj-card.r2-1::before{background:var(--grad-g)}
-.proj-card.r2-2::before{background:linear-gradient(135deg,var(--r1),var(--o1))}
-.proj-card.r2-3::before{background:linear-gradient(135deg,var(--y1),var(--g1))}
-.proj-tag{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.1em;color:var(--txt3);margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
-.proj-tag::before{content:'';width:12px;height:1px;background:currentColor}
-.proj-title{font-size:1.05rem;font-weight:700;color:var(--txt);margin-bottom:.6rem;letter-spacing:-.02em}
-.proj-title.big{font-size:1.35rem;letter-spacing:-.03em}
-.proj-desc{font-size:.78rem;line-height:1.85;color:var(--txt2);margin-bottom:1.3rem}
-.proj-stack{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1.5rem}
-.proj-links{display:flex;gap:1.2rem}
-.plink{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:var(--v3);display:flex;align-items:center;gap:.3rem;transition:all .2s}
-.plink:hover{color:#fff}
-.plink.dim{color:var(--txt3)}
-.plink.dim:hover{color:var(--txt2)}
-.proj-visual-tag{display:flex;align-items:center;gap:.6rem;margin-bottom:1.2rem}
-.visual-glyph{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
-.vg-v{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.3)}
-.vg-c{background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25)}
-.vg-g{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25)}
-.vg-r{background:rgba(244,63,94,0.12);border:1px solid rgba(244,63,94,0.25)}
-.vg-y{background:rgba(234,179,8,0.12);border:1px solid rgba(234,179,8,0.25)}
-
-/* ── CONTACT ── */
-#contact .contact-layout{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start}
-.contact-left .big{font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:800;letter-spacing:-.04em;line-height:1.05;margin-bottom:1.5rem}
-.contact-left .big em{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;background:var(--grad-fire);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.contact-left p{font-size:.87rem;line-height:1.9;color:var(--txt2);margin-bottom:2.5rem}
-.contact-channels{display:flex;flex-direction:column;gap:.6rem}
-.ch{display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border:1px solid var(--b1);border-radius:10px;padding:1rem 1.2rem;text-decoration:none;transition:all .3s}
-.ch:hover{border-color:var(--b2);background:var(--bg3);transform:translateX(4px)}
-.ch-left{display:flex;align-items:center;gap:.9rem}
-.ch-icon{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.9rem;flex-shrink:0}
-.ch-icon.em{background:rgba(124,58,237,0.15);border:1px solid rgba(124,58,237,0.25)}
-.ch-icon.wa{background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.25)}
-.ch-icon.li{background:rgba(6,182,212,0.12);border:1px solid rgba(6,182,212,0.25)}
-.ch-icon.gh{background:rgba(255,255,255,0.06);border:1px solid var(--b2)}
-.ch-label{font-size:.58rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);margin-bottom:.15rem}
-.ch-val{font-size:.8rem;color:var(--txt2)}
-.ch:hover .ch-val{color:var(--txt)}
-.ch-arr{color:var(--txt3);font-size:.85rem;transition:all .3s}
-.ch:hover .ch-arr{color:var(--v3);transform:translateX(4px)}
-
-.form-box{background:var(--bg2);border:1px solid var(--b1);border-radius:16px;padding:2.5rem}
-.fg{display:flex;flex-direction:column;gap:.4rem;margin-bottom:.9rem}
-.fg label{font-size:.6rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--txt3)}
-.fg input,.fg textarea,.fg select{background:var(--bg);border:1px solid var(--b1);padding:.8rem 1rem;font-family:'Syne',sans-serif;font-size:.82rem;color:var(--txt);outline:none;border-radius:8px;transition:all .25s;resize:none;width:100%}
-.fg input::placeholder,.fg textarea::placeholder{color:var(--txt3)}
-.fg input:focus,.fg textarea:focus{border-color:rgba(124,58,237,0.5);box-shadow:0 0 0 3px rgba(124,58,237,0.1)}
-.fg textarea{min-height:110px}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-.btn-send{width:100%;background:var(--grad-v);color:#fff;font-family:'Syne',sans-serif;font-size:.73rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;border:none;padding:.95rem;border-radius:100px;cursor:pointer;transition:all .3s;box-shadow:0 0 24px rgba(124,58,237,0.35);margin-top:.5rem}
-.btn-send:hover{box-shadow:0 0 50px rgba(168,85,247,0.55);transform:translateY(-1px)}
-
-/* ── FOOTER ── */
-footer{background:var(--bg);border-top:1px solid var(--b1);padding:2rem 3.5rem;display:flex;justify-content:space-between;align-items:center;position:relative;z-index:2}
-.footer-brand{font-size:.8rem;color:var(--txt3)}
-.footer-brand span{color:var(--v3);font-weight:600}
-.footer-links{display:flex;gap:2rem}
-.footer-links a{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--txt3);text-decoration:none;transition:color .2s}
-.footer-links a:hover{color:var(--v3)}
-
-/* ── REVEAL ── */
-.rev{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
-.rev.on{opacity:1;transform:none}
-
-@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@keyframes fadeIn{from{opacity:0}to{opacity:1}}
-@keyframes pulse-dot{0%,100%{box-shadow:0 0 8px currentColor}50%{box-shadow:0 0 20px currentColor,0 0 40px currentColor}}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  nav{padding:1rem 1.5rem}
-  .nav-links,.nav-hire{display:none}
-  #hero{grid-template-columns:1fr;padding:6rem 1.5rem 3rem;min-height:auto}
-  .hero-right{display:none}
-  .section-wrap{padding:5rem 1.5rem}
-  #about .about-layout,.contact-layout,#contact .contact-layout{grid-template-columns:1fr;gap:3rem}
-  .skills-bento{grid-template-columns:1fr}
-  .proj-layout .row1,.proj-layout .row2{grid-template-columns:1fr}
-  .about-info{grid-template-columns:1fr}
-  .form-row{grid-template-columns:1fr}
-  footer{padding:1.5rem;flex-direction:column;gap:1rem;text-align:center}
-  #cursor-ring{display:none}
-  body{cursor:auto}
-  a,button{cursor:pointer}
-}
-</style>
-</head>
-<body>
-
-<!-- CURSOR — simple no-lag ring -->
-<div id="cursor-ring"></div>
-
-<!-- PARTICLES -->
-<canvas id="particles"></canvas>
-
-<!-- NAV -->
-<nav id="nav">
-  <a href="#" class="nav-logo">
-    <div class="nav-logo-mark">GW</div>
-    <span class="nav-logo-text">Muhammad Guntur Wijaya</span>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#about">Tentang</a></li>
-    <li><a href="#skills">Keahlian</a></li>
-    <li><a href="#experience">Pengalaman</a></li>
-    <li><a href="#projects">Proyek</a></li>
-    <li><a href="#contact">Kontak</a></li>
-  </ul>
-  <button class="nav-hire" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Hire Me</button>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="blob blob1"></div>
-  <div class="blob blob2"></div>
-  <div class="blob blob3"></div>
-
-  <div class="hero-left">
-    <div class="hero-chip">
-      <div class="hero-chip-pulse"></div>
-      <span class="hero-chip-txt">Open to Work</span>
-    </div>
-    <h1 class="hero-h1">
-      <span class="role-line">// Full Stack Engineer</span>
-      <span class="name-first">Muhammad Guntur</span>
-      <span class="name-last">Wijaya</span>
-    </h1>
-    <p class="hero-desc">Software engineer dengan 4+ tahun pengalaman membangun aplikasi yang beneran dipakai orang — dari arsitektur backend yang solid sampai UI yang bikin orang betah.</p>
-    <div class="hero-btns">
-      <a href="cv-guntur.pdf" download class="btn-primary">Download CV ↓</a>
-      <a href="#contact" class="btn-sec">Bicara Langsung</a>
-    </div>
-  </div>
-
-  <!-- Hero Right — Profile Card -->
-  <div class="hero-right">
-    <div class="profile-card">
-      <div class="profile-avatar">GW</div>
-      <div class="profile-name">Muhammad Guntur Wijaya</div>
-      <div class="profile-role">Full Stack Engineer · Malang, ID</div>
-      <div class="profile-stats">
-        <div class="pstat">
-          <div class="pstat-val">4+</div>
-          <div class="pstat-lbl">Tahun</div>
-        </div>
-        <div class="pstat">
-          <div class="pstat-val c">30+</div>
-          <div class="pstat-lbl">Proyek</div>
-        </div>
-        <div class="pstat">
-          <div class="pstat-val g">15+</div>
-          <div class="pstat-lbl">Klien</div>
-        </div>
-      </div>
-      <div class="profile-open">
-        <div class="open-dot-sm"></div>
-        Open to Work
-      </div>
-    </div>
-  </div>
-
-  <div class="hero-tech-scroll">
-    <span>Scroll</span>
-    <div class="scroll-arrow">
-      <div></div><div></div><div></div>
-    </div>
-  </div>
-</section>
-
-<!-- ABOUT -->
-<section id="about" class="section-wrap alt">
-  <div class="sec-tag rev">Tentang Saya</div>
-  <div class="about-layout">
-    <div class="about-text rev">
-      <p>Halo, saya <em>Muhammad Guntur Wijaya</em> — Full Stack Engineer berbasis di Malang, Jawa Timur. Saya suka membangun produk digital dari nol sampai siap dipakai orang banyak.</p>
-      <p>Di sisi <em>backend</em>, saya jago desain RESTful API, microservices, dan database yang efisien. Di sisi <em>frontend</em>, saya bikin pengalaman user yang smooth dan modern dengan React dan ekosistemnya.</p>
-      <p>Kode yang bagus buat saya bukan cuma soal jalan — tapi soal keterbacaan, keterpeliharaan, dan kebanggaan. Setiap baris yang saya tulis punya alasan.</p>
-      <div class="skill-tags">
-        <span class="stag">Clean Architecture</span>
-        <span class="stag">Problem Solver</span>
-        <span class="stag">Agile / Scrum</span>
-        <span class="stag">Open Source</span>
-        <span class="stag">Continuous Learning</span>
-        <span class="stag">Team Player</span>
-      </div>
-      <div class="open-status">
-        <div class="open-dot"></div>
-        Terbuka untuk Full Time &amp; Freelance
-      </div>
-    </div>
-    <div class="about-info rev">
-      <div class="info-cell"><div class="ik">Nama</div><div class="iv">Muhammad Guntur Wijaya</div></div>
-      <div class="info-cell"><div class="ik">Lokasi</div><div class="iv">Malang, Jawa Timur</div></div>
-      <div class="info-cell"><div class="ik">Email</div><div class="iv"><a href="mailto:guntur@example.com">guntur@example.com</a></div></div>
-      <div class="info-cell"><div class="ik">WhatsApp</div><div class="iv">+62 812-3456-789</div></div>
-      <div class="info-cell"><div class="ik">GitHub</div><div class="iv"><a href="#">github.com/gunturwijaya</a></div></div>
-      <div class="info-cell"><div class="ik">LinkedIn</div><div class="iv"><a href="#">linkedin.com/in/gunturwijaya</a></div></div>
-      <div class="info-cell"><div class="ik">Pendidikan</div><div class="iv">S1 Teknik Informatika, UB</div></div>
-      <div class="info-cell"><div class="ik">Bahasa</div><div class="iv">Indonesia, English</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="section-wrap">
-  <div class="sec-tag rev">Keahlian</div>
-  <h2 class="sec-h rev">Stack <em>Teknologi</em></h2>
-  <div class="skills-bento rev">
-    <div class="sk-panel be">
-      <div class="sk-panel-accent be"></div>
-      <div class="sk-num">01 / BACKEND</div>
-      <div class="sk-title">Backend Engineering</div>
-      <div class="sk-sub">Server · API · Business Logic</div>
-      <div class="tech-tags">
-        <span class="tech-tag">Node.js</span>
-        <span class="tech-tag">Express.js</span>
-        <span class="tech-tag">Laravel</span>
-        <span class="tech-tag">PHP</span>
-        <span class="tech-tag">Python</span>
-        <span class="tech-tag">FastAPI</span>
-        <span class="tech-tag">REST API</span>
-        <span class="tech-tag">GraphQL</span>
-        <span class="tech-tag">Go</span>
-        <span class="tech-tag">Gin</span>
-        <span class="tech-tag">Microservices</span>
-        <span class="tech-tag">WebSockets</span>
-      </div>
-    </div>
-    <div class="sk-panel fe">
-      <div class="sk-panel-accent fe"></div>
-      <div class="sk-num">02 / FRONTEND</div>
-      <div class="sk-title">Frontend Engineering</div>
-      <div class="sk-sub">UI · UX · Interaction</div>
-      <div class="tech-tags">
-        <span class="tech-tag">React.js</span>
-        <span class="tech-tag">Next.js</span>
-        <span class="tech-tag">TypeScript</span>
-        <span class="tech-tag">Vue.js</span>
-        <span class="tech-tag">Nuxt.js</span>
-        <span class="tech-tag">Tailwind CSS</span>
-        <span class="tech-tag">HTML5</span>
-        <span class="tech-tag">CSS3</span>
-        <span class="tech-tag">React Native</span>
-        <span class="tech-tag">Vite</span>
-        <span class="tech-tag">Zustand</span>
-        <span class="tech-tag">Framer Motion</span>
-      </div>
-    </div>
-    <div class="sk-panel do">
-      <div class="sk-panel-accent do"></div>
-      <div class="sk-num">03 / DEVOPS</div>
-      <div class="sk-title">Database &amp; DevOps</div>
-      <div class="sk-sub">Data · Infrastructure · Cloud</div>
-      <div class="tech-tags">
-        <span class="tech-tag">PostgreSQL</span>
-        <span class="tech-tag">MySQL</span>
-        <span class="tech-tag">MongoDB</span>
-        <span class="tech-tag">Redis</span>
-        <span class="tech-tag">Docker</span>
-        <span class="tech-tag">Kubernetes</span>
-        <span class="tech-tag">AWS</span>
-        <span class="tech-tag">GCP</span>
-        <span class="tech-tag">GitHub Actions</span>
-        <span class="tech-tag">CI/CD</span>
-        <span class="tech-tag">Linux</span>
-        <span class="tech-tag">Nginx</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="section-wrap alt">
-  <div class="sec-tag rev">Pengalaman</div>
-  <h2 class="sec-h rev">Rekam Jejak <em>Profesional</em></h2>
-  <div class="timeline">
-    <div class="exp-card">
-      <div class="exp-inner">
-        <div class="exp-top">
-          <div>
-            <div class="exp-title">Senior Full Stack Engineer</div>
-            <div class="exp-company">PT. Digital Nusantara Teknologi — <em>Malang, Jawa Timur</em></div>
-          </div>
-          <div class="exp-right">
-            <div class="exp-period">2023 — Sekarang</div>
-            <span class="exp-badge ft">Full Time</span>
-          </div>
-        </div>
-        <div class="exp-desc">Memimpin pengembangan platform SaaS berbasis microservices yang melayani 50.000+ pengguna aktif. Bertanggung jawab atas arsitektur API, optimasi database, dan dashboard analitik real-time. Memimpin tim 5 engineer.</div>
-        <div class="chips-wrap"><span class="chip">Node.js</span><span class="chip">React.js</span><span class="chip">PostgreSQL</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">Redis</span></div>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-inner">
-        <div class="exp-top">
-          <div>
-            <div class="exp-title">Backend Engineer</div>
-            <div class="exp-company">Startup Fintech — <em>Surabaya (Remote)</em></div>
-          </div>
-          <div class="exp-right">
-            <div class="exp-period">2022 — 2023</div>
-            <span class="exp-badge ft">Full Time</span>
-          </div>
-        </div>
-        <div class="exp-desc">Membangun sistem payment gateway yang memproses 10.000+ transaksi per hari. Mengintegrasikan Midtrans, Xendit, dan DANA dengan enkripsi end-to-end berlapis.</div>
-        <div class="chips-wrap"><span class="chip">Laravel</span><span class="chip">MySQL</span><span class="chip">Redis</span><span class="chip">RabbitMQ</span><span class="chip">Kubernetes</span></div>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-inner">
-        <div class="exp-top">
-          <div>
-            <div class="exp-title">Frontend Developer</div>
-            <div class="exp-company">CV. Kreatif Digital — <em>Malang</em></div>
-          </div>
-          <div class="exp-right">
-            <div class="exp-period">2021 — 2022</div>
-            <span class="exp-badge ft">Full Time</span>
-          </div>
-        </div>
-        <div class="exp-desc">Mengembangkan web apps untuk klien e-commerce dan UMKM lokal. Fokus performa, SEO, aksesibilitas. Google PageSpeed Score rata-rata 90+ di semua project.</div>
-        <div class="chips-wrap"><span class="chip">Vue.js</span><span class="chip">Nuxt.js</span><span class="chip">Tailwind</span><span class="chip">WordPress</span></div>
-      </div>
-    </div>
-    <div class="exp-card">
-      <div class="exp-inner">
-        <div class="exp-top">
-          <div>
-            <div class="exp-title">Web Developer Intern</div>
-            <div class="exp-company">Dinas Kominfo Kota Malang — <em>Malang</em></div>
-          </div>
-          <div class="exp-right">
-            <div class="exp-period">2020 — 2021</div>
-            <span class="exp-badge intern">Magang</span>
-          </div>
-        </div>
-        <div class="exp-desc">Membantu pembangunan aplikasi pengaduan masyarakat berbasis web dan mobile yang digunakan ribuan warga kota. Sistem informasi internal pemerintahan.</div>
-        <div class="chips-wrap"><span class="chip">PHP</span><span class="chip">MySQL</span><span class="chip">Bootstrap</span><span class="chip">jQuery</span></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="section-wrap">
-  <div class="sec-tag rev">Proyek Unggulan</div>
-  <h2 class="sec-h rev">Yang Sudah Saya <em>Bangun</em></h2>
-  <div class="proj-layout rev">
-    <div class="row1">
-      <div class="proj-card feat">
-        <div class="proj-tag">Featured</div>
-        <div class="proj-visual-tag">
-          <div class="visual-glyph vg-v">💳</div>
-          <div class="proj-title big">NusaPay — Payment Gateway</div>
-        </div>
-        <div class="proj-desc">Platform payment gateway lokal untuk UMKM Indonesia dengan 15+ metode pembayaran. Memproses 500 juta rupiah+ transaksi per bulan, uptime 99.9%. Dipakai ribuan merchant aktif.</div>
-        <div class="proj-stack"><span class="chip">Laravel</span><span class="chip">Vue.js</span><span class="chip">PostgreSQL</span><span class="chip">Redis</span><span class="chip">Docker</span><span class="chip">AWS EC2</span></div>
-        <div class="proj-links"><a href="#" class="plink">Live Demo →</a><a href="#" class="plink dim">GitHub</a></div>
-      </div>
-      <div class="proj-card">
-        <div class="proj-tag">02</div>
-        <div class="proj-visual-tag">
-          <div class="visual-glyph vg-c">📦</div>
-          <div class="proj-title">StokPintar — Inventory SaaS</div>
-        </div>
-        <div class="proj-desc">Manajemen stok cloud untuk retail. Multi-gudang, laporan real-time, integrasi marketplace.</div>
-        <div class="proj-stack"><span class="chip">Next.js</span><span class="chip">Node.js</span><span class="chip">MongoDB</span><span class="chip">Chart.js</span></div>
-        <div class="proj-links"><a href="#" class="plink">Live Demo →</a><a href="#" class="plink dim">GitHub</a></div>
-      </div>
-    </div>
-    <div class="row2">
-      <div class="proj-card r2-1">
-        <div class="proj-tag">03</div>
-        <div class="proj-visual-tag">
-          <div class="visual-glyph vg-g">💬</div>
-          <div class="proj-title">ChatKita</div>
-        </div>
-        <div class="proj-desc">Real-time messaging dengan enkripsi e2e. 1000+ koneksi simultan.</div>
-        <div class="proj-stack"><span class="chip">Socket.io</span><span class="chip">React</span><span class="chip">Redis</span></div>
-        <div class="proj-links"><a href="#" class="plink">Demo →</a></div>
-      </div>
-      <div class="proj-card r2-2">
-        <div class="proj-tag">04</div>
-        <div class="proj-visual-tag">
-          <div class="visual-glyph vg-r">🏙️</div>
-          <div class="proj-title">LaporKota</div>
-        </div>
-        <div class="proj-desc">Platform pengaduan masyarakat dengan tiket otomatis dan status real-time.</div>
-        <div class="proj-stack"><span class="chip">Laravel</span><span class="chip">React Native</span><span class="chip">FCM</span></div>
-        <div class="proj-links"><a href="#" class="plink">Detail →</a></div>
-      </div>
-      <div class="proj-card r2-3">
-        <div class="proj-tag">05</div>
-        <div class="proj-visual-tag">
-          <div class="visual-glyph vg-y">📊</div>
-          <div class="proj-title">DataViz</div>
-        </div>
-        <div class="proj-desc">Dashboard analitik bisnis dengan visualisasi interaktif dan multi-sumber data.</div>
-        <div class="proj-stack"><span class="chip">React</span><span class="chip">D3.js</span><span class="chip">FastAPI</span></div>
-        <div class="proj-links"><a href="#" class="plink">Demo →</a></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section id="contact" class="section-wrap alt">
-  <div class="sec-tag rev">Kontak</div>
-  <div class="contact-layout rev">
-    <div class="contact-left">
-      <p class="big">Mari bangun sesuatu yang<br><em>bermakna</em> bersama.</p>
-      <p>Punya proyek menarik? Butuh engineer untuk tim Anda? Atau sekadar ingin berdiskusi soal teknologi? Saya selalu terbuka.</p>
-      <div class="contact-channels">
-        <a href="mailto:guntur@example.com" class="ch">
-          <div class="ch-left">
-            <div class="ch-icon em">✉️</div>
-            <div><div class="ch-label">Email</div><div class="ch-val">guntur@example.com</div></div>
-          </div>
-          <span class="ch-arr">→</span>
-        </a>
-        <a href="https://wa.me/628123456789" class="ch">
-          <div class="ch-left">
-            <div class="ch-icon wa">💬</div>
-            <div><div class="ch-label">WhatsApp</div><div class="ch-val">+62 812-3456-789</div></div>
-          </div>
-          <span class="ch-arr">→</span>
-        </a>
-        <a href="#" class="ch">
-          <div class="ch-left">
-            <div class="ch-icon li">🔗</div>
-            <div><div class="ch-label">LinkedIn</div><div class="ch-val">linkedin.com/in/gunturwijaya</div></div>
-          </div>
-          <span class="ch-arr">→</span>
-        </a>
-        <a href="#" class="ch">
-          <div class="ch-left">
-            <div class="ch-icon gh">⌥</div>
-            <div><div class="ch-label">GitHub</div><div class="ch-val">github.com/gunturwijaya</div></div>
-          </div>
-          <span class="ch-arr">→</span>
-        </a>
-      </div>
-    </div>
-    <div>
-      <div class="form-box">
-        <div class="form-row">
-          <div class="fg"><label>Nama</label><input type="text" placeholder="Budi Santoso"></div>
-          <div class="fg"><label>Email</label><input type="email" placeholder="budi@email.com"></div>
-        </div>
-        <div class="fg"><label>Topik</label><input type="text" placeholder="Freelance / Job Offer / Kolaborasi"></div>
-        <div class="fg"><label>Pesan</label><textarea placeholder="Ceritakan proyek atau peluang yang Anda miliki..."></textarea></div>
-        <button class="btn-send">Kirim Pesan →</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  <span class="footer-brand">&copy; 2025 <span>Muhammad Guntur Wijaya</span> &mdash; Malang, Indonesia</span>
-  <div class="footer-links">
-    <a href="#">GitHub</a>
-    <a href="#">LinkedIn</a>
-    <a href="#">Resume PDF</a>
-  </div>
-</footer>
-
-<script>
-/* ── CURSOR — no lag, directly follows mouse ── */
-const ring = document.getElementById('cursor-ring');
-document.addEventListener('mousemove', e => {
-  ring.style.left = e.clientX + 'px';
-  ring.style.top  = e.clientY + 'px';
-});
-document.querySelectorAll('a,button').forEach(el => {
-  el.addEventListener('mouseenter', () => ring.classList.add('hover'));
-  el.addEventListener('mouseleave', () => ring.classList.remove('hover'));
-});
-
-/* ── PARTICLES ── */
-const canvas = document.getElementById('particles');
-const ctx = canvas.getContext('2d');
-let W, H, particles = [];
-function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
-resize(); window.addEventListener('resize', resize);
-const COLS = ['rgba(124,58,237,','rgba(6,182,212,','rgba(244,63,94,','rgba(16,185,129,','rgba(168,85,247,'];
-class Particle {
-  constructor(){ this.reset(); }
-  reset(){
-    this.x = Math.random()*W; this.y = Math.random()*H;
-    this.vx = (Math.random()-.5)*.3; this.vy = (Math.random()-.5)*.3;
-    this.r = Math.random()*1.5+.3;
-    this.col = COLS[Math.floor(Math.random()*COLS.length)];
-    this.life = Math.random(); this.speed = Math.random()*.006+.002;
-  }
-  update(){
-    this.x += this.vx; this.y += this.vy; this.life += this.speed;
-    if(this.life > 1) this.reset();
-    if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset();
-  }
-  draw(){
-    const a = Math.sin(this.life*Math.PI)*.7;
-    ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-    ctx.fillStyle = this.col+a+')'; ctx.fill();
-  }
-}
-for(let i=0;i<120;i++) particles.push(new Particle());
-function animParticles(){
-  ctx.clearRect(0,0,W,H);
-  particles.forEach((p,i)=>{
-    particles.slice(i+1).forEach(q=>{
-      const d = Math.hypot(p.x-q.x, p.y-q.y);
-      if(d<90){
-        ctx.strokeStyle = `rgba(124,58,237,${(1-d/90)*.15})`;
-        ctx.lineWidth = .5;
-        ctx.beginPath(); ctx.moveTo(p.x,p.y); ctx.lineTo(q.x,q.y); ctx.stroke();
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Muhammad Guntur Wijaya · Full Stack Engineer</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Instrument+Sans:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* === Dasar === */
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
-    });
-    p.update(); p.draw();
-  });
-  requestAnimationFrame(animParticles);
-}
-animParticles();
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: #100c2b;
+        color: #fff;
+        font:
+          400 16px/1.7 "Instrument Sans",
+          sans-serif;
+        overflow-x: hidden;
+      }
+      h1,
+      h2,
+      h3,
+      .facts b,
+      .logo {
+        font-family: "Bricolage Grotesque", sans-serif;
+        line-height: 1.1;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      /* === Navigasi === */
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 1rem 5vw;
+        background: #4a22c9;
+      }
+      nav div {
+        display: flex;
+        gap: 2rem;
+      }
+      .logo {
+        font-weight: 800;
+        font-size: 1.2rem;
+      }
+      /* === Hero === */
+      .hero {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 3rem;
+        align-items: center;
+        padding: 4rem 5vw 6rem;
+        background: #4a22c9;
+      }
+      h1 {
+        font-size: clamp(3rem, 6vw, 5.8rem);
+        letter-spacing: -0.04em;
+        margin: 0.5rem 0 1.5rem;
+      }
+      h1 em {
+        font-style: normal;
+        color: #ffd34e;
+        display: block;
+      }
+      .facts {
+        display: flex;
+        gap: 2rem;
+        margin: 1.5rem 0 2rem;
+      }
+      .facts b {
+        font-size: 2rem;
+        display: block;
+      }
+      .btn {
+        display: inline-block;
+        padding: 0.75rem 1.6rem;
+        border: 2px solid #fff;
+        border-radius: 99px;
+        font-weight: 700;
+        margin: 0 0.6rem 0.6rem 0;
+      }
+      .btn.y {
+        background: #ffd34e;
+        border-color: #ffd34e;
+        color: #18123d;
+      }
+      .hr {
+        perspective: 1200px;
+        display: flex;
+        justify-content: center;
+      }
+      .collage {
+        position: relative;
+        width: 100%;
+        max-width: 660px;
+        aspect-ratio: 1/0.9;
+        transform-style: preserve-3d;
+        transition: transform 0.25s;
+      }
+      .shot {
+        display: block;
+        width: 100%;
+        height: auto;
+        filter: drop-shadow(0 24px 30px rgba(8, 4, 30, 0.45));
+      }
+      .f {
+        position: absolute;
+      }
+      .f1 {
+        width: 88%;
+        top: 8%;
+        left: 0;
+        transform: rotate(-4deg);
+      }
+      .f2 {
+        width: 30%;
+        right: 0;
+        top: 24%;
+        transform: translateZ(70px) rotate(6deg);
+      }
+      .f3 {
+        width: 52%;
+        left: 10%;
+        bottom: 0;
+        transform: translateZ(40px) rotate(3deg);
+      }
+      /* === Proyek === */
+      section {
+        padding: 6rem 5vw;
+      }
+      h2 {
+        font-size: clamp(2.4rem, 5vw, 4.2rem);
+        margin-bottom: 2.5rem;
+        letter-spacing: -0.03em;
+      }
+      .works {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+      }
+      .chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+        margin: 1.2rem 0;
+      }
+      .chips span {
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 99px;
+        padding: 0.1rem 0.8rem;
+        font-size: 0.82rem;
+      }
+      /* === Kartu, Tentang, Pengalaman === */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 1.2rem;
+      }
+      .card {
+        display: block;
+        background: #201a4a;
+        border-radius: 20px;
+        padding: 1.8rem;
+      }
+      small {
+        display: block;
+        color: #aaa3d4;
+      }
+      .alt {
+        background: #171239;
+      }
+      .about {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 4rem;
+      }
+      .about p {
+        margin-bottom: 1rem;
+        font-size: 1.1rem;
+      }
+      .job {
+        display: grid;
+        grid-template-columns: 180px 1fr;
+        gap: 1.5rem;
+        margin-bottom: 1.2rem;
+      }
+      .when {
+        color: #ffd34e;
+        font-weight: 700;
+        padding-top: 1.8rem;
+      }
+      .co {
+        color: #aaa3d4;
+        margin: 0.3rem 0 0.8rem;
+      }
+      footer {
+        padding: 2rem 5vw;
+        color: #aaa3d4;
+      }
+      a:focus-visible {
+        outline: 3px solid #ffd34e;
+        outline-offset: 3px;
+      }
+      /* === Responsif === */
+      @media (max-width: 900px) {
+        nav div {
+          display: none;
+        }
+        .hero,
+        .about,
+        .job {
+          grid-template-columns: 1fr;
+        }
+        .when {
+          padding: 0;
+        }
+      }
 
-/* ── NAV SCROLL ── */
-const navEl = document.getElementById('nav');
-window.addEventListener('scroll', () => navEl.classList.toggle('scrolled', scrollY > 60));
+      /* === Navbar === */
+      .bar {
+        position: fixed;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(960px, calc(100% - 24px));
+        padding: 0.5rem 0.6rem 0.5rem 0.7rem;
+        border-radius: 99px;
+        background: rgba(18, 13, 48, 0.82);
+        backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        box-shadow: 0 12px 32px rgba(5, 2, 25, 0.35);
+      }
+      .bar .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 1rem;
+      }
+      .logo i {
+        display: grid;
+        place-items: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #ffd34e;
+        color: #18123d;
+        font-style: normal;
+        font-size: 0.8rem;
+      }
+      .bar .menu {
+        display: flex;
+        align-items: center;
+        gap: 0.2rem;
+        font-size: 0.9rem;
+      }
+      .menu a {
+        padding: 0.4rem 0.9rem;
+        border-radius: 99px;
+        transition: background 0.2s;
+      }
+      .menu a:hover,
+      .menu a.active {
+        background: rgba(255, 255, 255, 0.13);
+      }
+      .menu a.cta {
+        background: #ffd34e;
+        color: #18123d;
+        font-weight: 700;
+      }
+      .burger {
+        display: none;
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 1.4rem;
+        padding: 0 0.6rem;
+        cursor: pointer;
+      }
+      .hero {
+        padding-top: 7rem;
+      }
+      section {
+        scroll-margin-top: 60px;
+      }
+      /* === Proyek ramping === */
+      #projects h2,
+      #projects .works {
+        max-width: 860px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+      #projects h2 {
+        font-size: clamp(2rem, 4vw, 2.8rem);
+      }
+      .works {
+        gap: 1.2rem;
+      }
+      .chips span {
+        font-size: 0.75rem;
+      }
+      @media (max-width: 900px) {
+        .bar {
+          border-radius: 22px;
+          flex-wrap: wrap;
+        }
+        .burger {
+          display: block;
+        }
+        .bar .menu {
+          display: none;
+          width: 100%;
+          flex-direction: column;
+          align-items: stretch;
+          padding-top: 0.6rem;
+        }
+        .bar.open .menu {
+          display: flex;
+        }
+      }
 
-/* ── REVEAL ── */
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if(!e.isIntersecting) return;
-    e.target.classList.add('on');
-  });
-}, {threshold:.06});
-document.querySelectorAll('.rev,.exp-card').forEach(el => obs.observe(el));
+      /* === Kotak proyek === */
+      #projects h2,
+      #projects .works {
+        max-width: 960px;
+      }
+      .works {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1rem;
+      }
+      .pc {
+        position: relative;
+        height: 310px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: var(--c);
+      }
+      .front {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        padding: 1rem;
+        border: 0;
+        background: none;
+        color: #fff;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: transform 0.45s ease;
+      }
+      .pic {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        height: 200px;
+        margin-bottom: auto;
+      }
+      .pic .shot {
+        max-height: 100%;
+        max-width: 100%;
+        transition: transform 0.3s;
+      }
+      .front:hover .shot {
+        transform: translateY(-4px);
+      }
+      .front strong {
+        font:
+          700 1.3rem "Bricolage Grotesque",
+          sans-serif;
+      }
+      .front small {
+        color: #fff;
+      }
+      .detail {
+        position: absolute;
+        inset: 0;
+        overflow-y: auto;
+        padding: 1.3rem;
+        background: #201a4a;
+        border-top: 5px solid var(--c);
+        transform: translateX(101%);
+        transition: transform 0.45s ease;
+      }
+      .detail p {
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+      }
+      .detail .btn {
+        padding: 0.35rem 1.1rem;
+        font-size: 0.85rem;
+      }
+      .close {
+        position: absolute;
+        top: 0.8rem;
+        right: 0.8rem;
+        width: 30px;
+        height: 30px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        cursor: pointer;
+      }
+      .pc.open .detail {
+        transform: none;
+      }
+      .pc.open .front {
+        transform: translateX(-35%);
+      }
+      .front:focus-visible {
+        outline: 3px solid #ffd34e;
+        outline-offset: -6px;
+      }
+      @media (max-width: 900px) {
+        .works {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        .works {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .front,
+        .detail {
+          transition: none;
+        }
+      }
 
-document.querySelectorAll('.about-layout > *').forEach((el,i) => el.style.transitionDelay = i*.15+'s');
-document.querySelectorAll('.contact-layout > *').forEach((el,i) => el.style.transitionDelay = i*.15+'s');
-</script>
-</body>
+      /* === Grid satu layar === */
+      #projects {
+        min-height: 100vh;
+        padding: 5.5rem 3vw 1.5rem;
+        scroll-margin-top: 0;
+      }
+      #projects h2,
+      #projects .works {
+        max-width: 1440px;
+      }
+      #projects h2 {
+        margin-bottom: 1.2rem;
+      }
+      .pc {
+        height: clamp(270px, calc((100vh - 200px) / 2), 440px);
+      }
+      .pic {
+        flex: 1;
+        height: auto;
+        min-height: 0;
+        margin-bottom: 0.6rem;
+      }
+      .pic .shot {
+        width: 100%;
+        height: 100%;
+      }
+      .detail .more {
+        margin: 0;
+        cursor: pointer;
+        font-family: inherit;
+      }
+      /* === Jendela detail proyek === */
+      #pop {
+        margin: auto;
+        padding: 0;
+        width: min(920px, 94vw);
+        max-height: 90vh;
+        overflow-y: auto;
+        border: 0;
+        border-radius: 28px;
+        background: #171239;
+        color: #fff;
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+      }
+      #pop::backdrop {
+        background: rgba(8, 5, 28, 0.75);
+        backdrop-filter: blur(8px);
+      }
+      #pop[open] {
+        animation: pop 0.35s ease;
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(30px) scale(0.96);
+        }
+      }
+      .phead {
+        position: relative;
+        background: var(--c);
+        padding: 2rem 2rem 0;
+        text-align: center;
+      }
+      .phead h3 {
+        font-size: clamp(2rem, 5vw, 3rem);
+      }
+      .phead .shot {
+        height: 300px;
+        width: 100%;
+        margin-top: 1.2rem;
+        margin-bottom: -2rem;
+        position: relative;
+      }
+      .phead .close {
+        background: rgba(0, 0, 0, 0.3);
+      }
+      .pbody {
+        padding: 3.5rem 2rem 2rem;
+      }
+      .hl {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.8rem;
+        margin: 1.5rem 0;
+      }
+      .hl div {
+        background: #241d55;
+        border-radius: 16px;
+        padding: 1rem;
+        text-align: center;
+        font-size: 0.8rem;
+        color: #c3bddf;
+      }
+      .hl b {
+        display: block;
+        font:
+          700 1.4rem "Bricolage Grotesque",
+          sans-serif;
+        color: #ffd34e;
+      }
+      .feat {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.6rem;
+        list-style: none;
+        margin-top: 0.8rem;
+      }
+      .feat li {
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 12px;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+      }
+      .feat li::before {
+        content: "✓";
+        color: #ffd34e;
+        margin-right: 0.6rem;
+      }
+      @media (max-width: 600px) {
+        .hl,
+        .feat {
+          grid-template-columns: 1fr;
+        }
+        .phead .shot {
+          height: 220px;
+        }
+        .pbody {
+          padding: 3rem 1.2rem 1.5rem;
+        }
+      }
+
+      /* === Tanpa garis scroll === */
+      * {
+        scrollbar-width: none;
+      }
+      *::-webkit-scrollbar {
+        display: none;
+      }
+      /* === Foto profil === */
+      .collage.me {
+        max-width: 420px;
+        aspect-ratio: 4/5;
+      }
+      .arch {
+        position: absolute;
+        inset: 0 6%;
+        overflow: hidden;
+        border-radius: 999px 999px 32px 32px;
+        background: #2a1680;
+        border: 8px solid #ffd34e;
+        box-shadow: 0 30px 60px rgba(10, 4, 40, 0.45);
+      }
+      .arch b {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        font:
+          800 5rem "Bricolage Grotesque",
+          sans-serif;
+        color: #ffd34e;
+      }
+      .arch img {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+      }
+      .tagf {
+        position: absolute;
+        padding: 0.6rem 1rem;
+        border-radius: 99px;
+        background: #fff;
+        color: #18123d;
+        font-size: 0.82rem;
+        font-weight: 700;
+        box-shadow: 0 12px 28px rgba(10, 4, 40, 0.35);
+        transform: translateZ(50px);
+      }
+      .t1 {
+        left: -2%;
+        bottom: 14%;
+      }
+      .t2 {
+        right: -2%;
+        top: 30%;
+      }
+      /* === Tentang === */
+      .ab {
+        display: grid;
+        grid-template-columns: 1.1fr 1fr;
+        gap: 4rem;
+        align-items: center;
+        background: #171239;
+      }
+      .ab p {
+        margin-bottom: 1rem;
+      }
+      .ab .lead {
+        font:
+          700 clamp(1.5rem, 2.6vw, 2.2rem) / 1.3 "Bricolage Grotesque",
+          sans-serif;
+        color: #ffd34e;
+      }
+      .tiles {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .tiles div {
+        background: var(--c);
+        border-radius: 24px;
+        padding: 1.5rem;
+        min-height: 170px;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+      .tiles div:nth-child(even) {
+        transform: translateY(1.5rem);
+      }
+      .tiles i {
+        font-style: normal;
+        font-size: 2rem;
+        margin-bottom: auto;
+      }
+      .tiles small {
+        color: #fff;
+      }
+      /* === Stack teknologi === */
+      .st {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.2rem;
+      }
+      .st article {
+        padding: 2rem;
+        border-radius: 28px;
+        background: linear-gradient(170deg, color-mix(in srgb, var(--c) 32%, #171239), #171239 75%);
+        border: 1px solid color-mix(in srgb, var(--c) 55%, transparent);
+      }
+      .st i {
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        margin-bottom: 1.2rem;
+        border-radius: 18px;
+        background: var(--c);
+        font-style: normal;
+        font-size: 1.6rem;
+      }
+      .st h3 {
+        font-size: 1.5rem;
+      }
+      .st .chips span {
+        background: rgba(255, 255, 255, 0.07);
+        border-color: color-mix(in srgb, var(--c) 60%, transparent);
+        border-radius: 10px;
+        padding: 0.3rem 0.8rem;
+      }
+      /* === Pengalaman === */
+      #experience {
+        background: #171239;
+      }
+      .xp {
+        list-style: none;
+        max-width: 1080px;
+        margin: auto;
+      }
+      #experience h2,
+      #skills h2 {
+        text-align: center;
+      }
+      .xp li {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 3rem;
+        position: relative;
+      }
+      .xp time {
+        text-align: right;
+        font:
+          700 1.15rem "Bricolage Grotesque",
+          sans-serif;
+        color: var(--c);
+        padding-top: 1.6rem;
+      }
+      .xp li > div {
+        position: relative;
+        margin-bottom: 1.4rem;
+        padding: 1.6rem 2rem;
+        border-radius: 24px;
+        background: #221b52;
+        border-top: 4px solid var(--c);
+      }
+      .xp li::before {
+        content: "";
+        position: absolute;
+        left: calc(200px + 1.5rem);
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: rgba(255, 255, 255, 0.12);
+      }
+      .xp li::after {
+        content: "";
+        position: absolute;
+        left: calc(200px + 1.5rem - 7px);
+        top: 1.9rem;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: var(--c);
+        box-shadow: 0 0 0 6px #171239;
+      }
+      .at {
+        color: #aaa3d4;
+        margin: 0.2rem 0 0.8rem;
+      }
+      /* === Kontak === */
+      .ct {
+        padding: clamp(1.5rem, 5vw, 4rem);
+        border-radius: 36px;
+        background: #ffd34e;
+        color: #18123d;
+        text-align: center;
+      }
+      .ct h2 {
+        margin-bottom: 1rem;
+      }
+      .ct > div {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin-top: 2rem;
+      }
+      .ct a {
+        padding: 1.3rem 1rem;
+        border-radius: 20px;
+        background: #18123d;
+        color: #fff;
+        overflow-wrap: anywhere;
+        transition: transform 0.2s;
+      }
+      .ct a:hover {
+        transform: translateY(-5px);
+      }
+      @media (max-width: 900px) {
+        .ab,
+        .st,
+        .ct > div {
+          grid-template-columns: 1fr;
+        }
+        .xp li {
+          grid-template-columns: 1fr;
+          gap: 0.4rem;
+        }
+        .xp time {
+          text-align: left;
+          padding: 0;
+        }
+        .xp li::before,
+        .xp li::after {
+          display: none;
+        }
+        .collage.me {
+          max-width: 320px;
+        }
+      }
+
+      /* === Panel geser saat kursor di atas kotak === */
+      .pc {
+        isolation: isolate;
+        transition:
+          transform 0.35s,
+          box-shadow 0.35s;
+      }
+      .pc .front,
+      .pc.open .front {
+        transform: none;
+      }
+      .pc .shot {
+        transition:
+          transform 0.5s,
+          filter 0.5s;
+      }
+      .detail {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        padding: 1.2rem;
+        border: 0;
+        transform: translateY(101%);
+        background: linear-gradient(
+          to top,
+          #0d0925 45%,
+          color-mix(in srgb, var(--c) 80%, transparent)
+        );
+        backdrop-filter: blur(5px);
+        transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+      .detail > * {
+        flex-shrink: 0;
+        opacity: 0;
+        translate: 0 14px;
+        transition:
+          opacity 0.3s,
+          translate 0.4s;
+      }
+      .detail h3 {
+        margin-top: auto;
+        font-size: 1.5rem;
+      }
+      .detail p {
+        margin-top: 0.3rem;
+        line-height: 1.5;
+      }
+      .detail .chips {
+        margin: 0.7rem 0;
+      }
+      .detail .chips span {
+        background: rgba(255, 255, 255, 0.14);
+        border: 0;
+      }
+      .mini {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.4rem;
+        margin-top: 0.7rem;
+      }
+      .mini span {
+        padding: 0.4rem 0.2rem;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        text-align: center;
+        font-size: 0.68rem;
+        line-height: 1.3;
+      }
+      .mini b {
+        display: block;
+        font-size: 0.95rem;
+        color: #ffd34e;
+      }
+      .detail .more {
+        width: 100%;
+        padding: 0.55rem;
+      }
+      .pc.open {
+        transform: translateY(-6px);
+        box-shadow: 0 22px 40px color-mix(in srgb, var(--c) 45%, transparent);
+      }
+      .pc.open .detail,
+      .pc:focus-within .detail {
+        transform: none;
+      }
+      .pc.open .detail > *,
+      .pc:focus-within .detail > * {
+        opacity: 1;
+        translate: 0 0;
+        transition-delay: 0.1s;
+      }
+      .pc.open .shot {
+        transform: scale(1.12);
+      }
+      @media (hover: hover) {
+        .pc:hover {
+          transform: translateY(-6px);
+          box-shadow: 0 22px 40px color-mix(in srgb, var(--c) 45%, transparent);
+        }
+        .pc:hover .detail {
+          transform: none;
+        }
+        .pc:hover .detail > * {
+          opacity: 1;
+          translate: 0 0;
+          transition-delay: 0.1s;
+        }
+        .pc:hover .shot {
+          transform: scale(1.12);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pc,
+        .detail,
+        .detail > *,
+        .pc .shot {
+          transition: none;
+        }
+      }
+
+      /* === Galeri geser di jendela detail === */
+      .phead {
+        padding: 1.8rem 0 1.2rem;
+      }
+      .pbody {
+        padding-top: 1.8rem;
+      }
+      .gal {
+        position: relative;
+        margin-top: 1.2rem;
+      }
+      .track {
+        position: relative;
+        display: flex;
+        gap: 1rem;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding: 0.8rem 13%;
+        cursor: grab;
+      }
+      .track.drag {
+        scroll-snap-type: none;
+        cursor: grabbing;
+      }
+      .slide {
+        position: relative;
+        flex: 0 0 100%;
+        aspect-ratio: 16/10;
+        overflow: hidden;
+        scroll-snap-align: center;
+        border-radius: 18px;
+        background: rgba(10, 6, 32, 0.45);
+        opacity: 0.45;
+        transform: scale(0.88);
+        transition:
+          transform 0.4s,
+          opacity 0.4s,
+          box-shadow 0.4s;
+        user-select: none;
+      }
+      .slide.on {
+        opacity: 1;
+        transform: none;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      }
+      .phead .slide .shot {
+        position: absolute;
+        inset: 6%;
+        width: 88%;
+        height: 80%;
+        margin: 0;
+      }
+      .slide em {
+        position: absolute;
+        bottom: 0.5rem;
+        left: 0;
+        right: 0;
+        font-size: 0.75rem;
+        font-style: normal;
+      }
+      .slide img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        background: #0d0925;
+        pointer-events: none;
+      }
+      .nav-g {
+        position: absolute;
+        top: 50%;
+        translate: 0 -50%;
+        z-index: 2;
+        width: 44px;
+        height: 44px;
+        border: 0;
+        border-radius: 50%;
+        background: #fff;
+        color: #18123d;
+        font-size: 1.5rem;
+        cursor: pointer;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      }
+      .nav-g:disabled {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .prev {
+        left: 3%;
+      }
+      .next {
+        right: 3%;
+      }
+      .thumbs {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 0.6rem;
+      }
+      .thumbs button {
+        position: relative;
+        width: 64px;
+        height: 42px;
+        overflow: hidden;
+        border: 2px solid transparent;
+        border-radius: 10px;
+        background: rgba(0, 0, 0, 0.3);
+        color: #fff;
+        font:
+          700 0.8rem "Instrument Sans",
+          sans-serif;
+        cursor: pointer;
+        opacity: 0.65;
+      }
+      .thumbs button.on {
+        border-color: #ffd34e;
+        opacity: 1;
+      }
+      .thumbs img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      @media (max-width: 600px) {
+        .track {
+          padding-inline: 7%;
+        }
+        .nav-g {
+          display: none;
+        }
+        .thumbs button {
+          width: 52px;
+          height: 36px;
+        }
+      }
+
+      /* === Gambar galeri tanpa latar gelap === */
+      .slide,
+      .slide.on {
+        background: none;
+        box-shadow: none;
+      }
+      .slide img {
+        background: none;
+      }
+      .slide:has(img) > .shot,
+      .slide:has(img) > em {
+        display: none;
+      }
+      .phead .slide .shot {
+        filter: none;
+      }
+
+      /* === Judul proyek dan popup semua proyek === */
+      .phd {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        max-width: 1440px;
+        margin: 0 auto 1.2rem;
+      }
+      #projects .phd h2 {
+        margin: 0;
+      }
+      .lihat {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.55rem 0.6rem 0.55rem 1.3rem;
+        border: 0;
+        border-radius: 99px;
+        background: #ffd34e;
+        color: #18123d;
+        font:
+          700 0.9rem "Instrument Sans",
+          sans-serif;
+        cursor: pointer;
+        transition: transform 0.2s;
+      }
+      .lihat:hover {
+        transform: translateX(-4px);
+      }
+      .lihat b {
+        display: grid;
+        place-items: center;
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        background: #18123d;
+        color: #fff;
+      }
+      .pic {
+        position: relative;
+      }
+      .pic .cover {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .pic:has(.cover) > .shot {
+        visibility: hidden;
+      }
+      #all {
+        margin: auto;
+        width: min(1080px, 94vw);
+        height: min(720px, 90vh);
+        padding: 0;
+        overflow-y: auto;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 28px;
+        background: radial-gradient(circle at top right, #3b1fa0, #130f31 55%);
+        color: #fff;
+      }
+      #all::backdrop {
+        background: rgba(8, 5, 28, 0.78);
+        backdrop-filter: blur(8px);
+      }
+      #all[open] {
+        animation: pop 0.35s ease;
+      }
+      .ahead {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 1.4rem 4.5rem 1.2rem 1.6rem;
+        background: rgba(19, 15, 49, 0.85);
+        backdrop-filter: blur(14px);
+      }
+      .ahead h3 {
+        font-size: 1.8rem;
+      }
+      .jml {
+        color: #aaa3d4;
+        font-size: 0.85rem;
+      }
+      .seg {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.2rem;
+        padding: 0.3rem;
+        border-radius: 99px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .seg button {
+        padding: 0.4rem 1.1rem;
+        border: 0;
+        border-radius: 99px;
+        background: none;
+        color: #fff;
+        font:
+          700 0.85rem "Instrument Sans",
+          sans-serif;
+        cursor: pointer;
+      }
+      .seg button.on {
+        background: #fff;
+        color: #18123d;
+      }
+      .tutup {
+        position: absolute;
+        top: 1.4rem;
+        right: 1.4rem;
+        width: 36px;
+        height: 36px;
+        border: 0;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.12);
+        color: #fff;
+        cursor: pointer;
+      }
+      .agrid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+        gap: 1.1rem;
+        padding: 1.2rem 1.6rem 1.8rem;
+      }
+      .item {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        padding: 0;
+        border: 0;
+        border-radius: 22px;
+        background: #201a4a;
+        color: #fff;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        animation: masuk 0.4s var(--d) both;
+      }
+      .item:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 20px 36px color-mix(in srgb, var(--c) 50%, transparent);
+      }
+      .item .pic {
+        flex: none;
+        height: 170px;
+        margin: 0;
+        padding: 1rem;
+        background: var(--c);
+      }
+      .info-i {
+        display: block;
+        padding: 1rem 1.2rem 1.2rem;
+      }
+      .info-i em {
+        display: inline-block;
+        padding: 0 0.7rem;
+        border-radius: 99px;
+        background: color-mix(in srgb, var(--c) 55%, transparent);
+        font-size: 0.7rem;
+        font-style: normal;
+        font-weight: 700;
+      }
+      .info-i strong {
+        display: block;
+        margin-top: 0.5rem;
+        font:
+          700 1.2rem "Bricolage Grotesque",
+          sans-serif;
+      }
+      .item > i {
+        position: absolute;
+        right: 1rem;
+        bottom: 1rem;
+        display: grid;
+        place-items: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        font-style: normal;
+        transition:
+          background 0.2s,
+          color 0.2s;
+      }
+      .item:hover > i {
+        background: #ffd34e;
+        color: #18123d;
+      }
+      @keyframes masuk {
+        from {
+          opacity: 0;
+          translate: 0 16px;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .item,
+        #all[open] {
+          animation: none;
+        }
+      }
+      /* === Popup semua proyek: sama dengan kotak utama === */
+      #all {
+        width: min(1240px, 95vw);
+        height: min(760px, 92vh);
+      }
+      .ahead {
+        z-index: 5;
+      }
+      #all .agrid {
+        grid-template-columns: repeat(3, 1fr);
+        align-content: start;
+        gap: 1rem;
+        padding: 1.4rem 1.6rem 2rem;
+      }
+      #all .pc {
+        height: 330px;
+        animation: masuk 0.45s var(--d) backwards;
+      }
+      @media (max-width: 900px) {
+        #all .agrid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 600px) {
+        #all .agrid {
+          grid-template-columns: 1fr;
+          padding: 1rem;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #all .pc {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ===== Navigasi ===== -->
+    <nav class="bar">
+      <a class="logo" href="#"><i>GW</i>Guntur Wijaya</a>
+      <button class="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
+      <div class="menu">
+        <a href="#projects">Proyek</a><a href="#about">Tentang</a><a href="#skills">Keahlian</a
+        ><a href="#experience">Pengalaman</a><a class="cta" href="#contact">Hubungi saya</a>
+      </div>
+    </nav>
+
+    <!-- ===== Hero ===== -->
+    <header class="hero">
+      <div>
+        <p>Backend Engineer. Terbuka untuk kerja.</p>
+        <h1>Muhammad Guntur <em>Wijaya</em></h1>
+        <p>
+          Software engineer dengan 4+ tahun pengalaman membangun aplikasi yang beneran dipakai
+          orang, dari arsitektur backend yang solid sampai UI yang bikin orang betah.
+        </p>
+        <div class="facts">
+          <span><b>4+</b>tahun</span><span><b>30+</b>proyek</span><span><b>15+</b>klien</span>
+        </div>
+        <a class="btn y" href="#projects">Lihat proyek</a
+        ><a class="btn" href="cv-guntur.pdf" download>Download CV</a>
+      </div>
+      <div class="hr">
+        <div class="collage me">
+          <div class="arch">
+            <b>GW</b
+            ><img
+              src="../images/fotojas.png"
+              alt="Muhammad Guntur Wijaya saat wisuda"
+              onerror="this.remove()"
+            />
+          </div>
+          <span class="tagf t1">🎓 S1 Teknik Informatika, UB</span
+          ><span class="tagf t2">🟢 Terbuka untuk kerja</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Proyek ===== -->
+    <section id="projects">
+      <h2>Yang sudah saya bangun</h2>
+      <div class="works">
+        <article class="pc" style="--c: #5b2ee0">
+          <button class="front" aria-expanded="false">
+            <span class="pic"
+              ><svg
+                class="shot"
+                viewBox="0 0 600 380"
+                role="img"
+                aria-label="Contoh dashboard NusaPay"
+                font-family="Instrument Sans,sans-serif"
+              >
+                <rect x="0" y="0" width="600" height="380" rx="14" fill="#f6f5fb" />
+                <rect x="0" y="0" width="600" height="30" rx="14" fill="#e4e2f0" />
+                <circle cx="18" cy="15" r="4" fill="#ff5f57" />
+                <circle cx="33" cy="15" r="4" fill="#febc2e" />
+                <circle cx="48" cy="15" r="4" fill="#28c840" />
+                <rect x="190" y="7" width="220" height="16" rx="8" fill="#fff" />
+                <text
+                  x="300"
+                  y="18"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="middle"
+                >
+                  nusapay.id/dashboard
+                </text>
+                <rect x="0" y="30" width="118" height="350" rx="0" fill="#1b1838" />
+                <text
+                  x="16"
+                  y="58"
+                  font-size="14"
+                  fill="#fff"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  NusaPay
+                </text>
+                <rect x="8" y="74" width="102" height="24" rx="6" fill="#7c4dff" />
+                <text
+                  x="18"
+                  y="90"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Ringkasan
+                </text>
+                <text
+                  x="18"
+                  y="120"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Transaksi
+                </text>
+                <text
+                  x="18"
+                  y="150"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Merchant
+                </text>
+                <text
+                  x="18"
+                  y="180"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Pencairan
+                </text>
+                <text
+                  x="18"
+                  y="210"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Pengaturan
+                </text>
+                <rect x="132" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="144"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Volume bulan ini
+                </text>
+                <text
+                  x="144"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Rp512 jt
+                </text>
+                <text
+                  x="144"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +12,4%
+                </text>
+                <rect x="285" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="297"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Transaksi
+                </text>
+                <text
+                  x="297"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  8.421
+                </text>
+                <text
+                  x="297"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +8,1%
+                </text>
+                <rect x="438" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="450"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Sukses
+                </text>
+                <text
+                  x="450"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  99,2%
+                </text>
+                <text
+                  x="450"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +0,3%
+                </text>
+                <rect x="132" y="120" width="449" height="140" rx="10" fill="#fff" />
+                <text
+                  x="146"
+                  y="140"
+                  font-size="11"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Volume transaksi
+                </text>
+                <rect x="150" y="210" width="20" height="38" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="185" y="196" width="20" height="52" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="220" y="204" width="20" height="44" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="255" y="182" width="20" height="66" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="290" y="190" width="20" height="58" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="325" y="173" width="20" height="75" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="360" y="185" width="20" height="63" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="395" y="166" width="20" height="82" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="430" y="178" width="20" height="70" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="465" y="158" width="20" height="90" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="500" y="170" width="20" height="78" rx="4" fill="#7c4dff" opacity="0.45" />
+                <rect x="535" y="152" width="20" height="96" rx="4" fill="#7c4dff" opacity="1" />
+                <rect x="132" y="270" width="449" height="98" rx="10" fill="#fff" />
+                <circle cx="152" cy="288" r="8" fill="#7c4dff" opacity=".3" />
+                <text
+                  x="168"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Toko Sari Rasa · QRIS
+                </text>
+                <text
+                  x="380"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  Rp185.000
+                </text>
+                <rect x="496" y="279" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="291"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Berhasil
+                </text>
+                <circle cx="152" cy="317" r="8" fill="#7c4dff" opacity=".3" />
+                <text
+                  x="168"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Kopi Senja · VA BCA
+                </text>
+                <text
+                  x="380"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  Rp72.000
+                </text>
+                <rect x="496" y="308" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="320"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Berhasil
+                </text>
+                <circle cx="152" cy="346" r="8" fill="#7c4dff" opacity=".3" />
+                <text
+                  x="168"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Batik Arum · DANA
+                </text>
+                <text
+                  x="380"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  Rp430.000
+                </text>
+                <rect x="496" y="337" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="349"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Berhasil
+                </text>
+              </svg></span
+            ><strong>NusaPay</strong><small>Payment gateway untuk UMKM</small>
+          </button>
+          <div class="detail">
+            <h3>NusaPay</h3>
+            <p>
+              Platform pembayaran lokal dengan 15+ metode. Memproses 500 juta rupiah+ transaksi per
+              bulan, uptime 99,9%, dipakai ribuan merchant aktif.
+            </p>
+            <div class="chips">
+              <span>Laravel</span><span>Vue.js</span><span>PostgreSQL</span><span>Redis</span
+              ><span>Docker</span><span>AWS EC2</span>
+            </div>
+            <button class="btn y more">Lihat detail</button>
+          </div>
+        </article>
+        <article class="pc" style="--c: #c94f16">
+          <button class="front" aria-expanded="false">
+            <span class="pic"
+              ><svg
+                class="shot"
+                viewBox="0 0 600 380"
+                role="img"
+                aria-label="Contoh dashboard StokPintar"
+                font-family="Instrument Sans,sans-serif"
+              >
+                <rect x="0" y="0" width="600" height="380" rx="14" fill="#f6f5fb" />
+                <rect x="0" y="0" width="600" height="30" rx="14" fill="#e4e2f0" />
+                <circle cx="18" cy="15" r="4" fill="#ff5f57" />
+                <circle cx="33" cy="15" r="4" fill="#febc2e" />
+                <circle cx="48" cy="15" r="4" fill="#28c840" />
+                <rect x="190" y="7" width="220" height="16" rx="8" fill="#fff" />
+                <text
+                  x="300"
+                  y="18"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="middle"
+                >
+                  stokpintar.id/dashboard
+                </text>
+                <rect x="0" y="30" width="118" height="350" rx="0" fill="#1b1838" />
+                <text
+                  x="16"
+                  y="58"
+                  font-size="14"
+                  fill="#fff"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  StokPintar
+                </text>
+                <rect x="8" y="74" width="102" height="24" rx="6" fill="#f2682a" />
+                <text
+                  x="18"
+                  y="90"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Stok
+                </text>
+                <text
+                  x="18"
+                  y="120"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Gudang
+                </text>
+                <text
+                  x="18"
+                  y="150"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Pesanan
+                </text>
+                <text
+                  x="18"
+                  y="180"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Laporan
+                </text>
+                <rect x="132" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="144"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Total SKU
+                </text>
+                <text
+                  x="144"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  1.284
+                </text>
+                <text
+                  x="144"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +36 baru
+                </text>
+                <rect x="285" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="297"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Gudang aktif
+                </text>
+                <text
+                  x="297"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  4
+                </text>
+                <text
+                  x="297"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  semua online
+                </text>
+                <rect x="438" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="450"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Perlu restok
+                </text>
+                <text
+                  x="450"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  17
+                </text>
+                <text
+                  x="450"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  cek hari ini
+                </text>
+                <rect x="132" y="120" width="449" height="140" rx="10" fill="#fff" />
+                <text
+                  x="146"
+                  y="140"
+                  font-size="11"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Barang keluar per bulan
+                </text>
+                <rect x="150" y="210" width="20" height="38" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="185" y="196" width="20" height="52" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="220" y="204" width="20" height="44" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="255" y="182" width="20" height="66" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="290" y="190" width="20" height="58" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="325" y="173" width="20" height="75" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="360" y="185" width="20" height="63" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="395" y="166" width="20" height="82" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="430" y="178" width="20" height="70" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="465" y="158" width="20" height="90" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="500" y="170" width="20" height="78" rx="4" fill="#f2682a" opacity="0.45" />
+                <rect x="535" y="152" width="20" height="96" rx="4" fill="#f2682a" opacity="1" />
+                <rect x="132" y="270" width="449" height="98" rx="10" fill="#fff" />
+                <circle cx="152" cy="288" r="8" fill="#f2682a" opacity=".3" />
+                <text
+                  x="168"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Beras 5 kg
+                </text>
+                <text
+                  x="380"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  240 pcs
+                </text>
+                <rect x="496" y="279" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="291"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Aman
+                </text>
+                <circle cx="152" cy="317" r="8" fill="#f2682a" opacity=".3" />
+                <text
+                  x="168"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Minyak 2 L
+                </text>
+                <text
+                  x="380"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  96 pcs
+                </text>
+                <rect x="496" y="308" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="320"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Aman
+                </text>
+                <circle cx="152" cy="346" r="8" fill="#f2682a" opacity=".3" />
+                <text
+                  x="168"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Gula 1 kg
+                </text>
+                <text
+                  x="380"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  152 pcs
+                </text>
+                <rect x="496" y="337" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="349"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Aman
+                </text>
+              </svg></span
+            ><strong>StokPintar</strong><small>Inventory SaaS untuk retail</small>
+          </button>
+          <div class="detail">
+            <h3>StokPintar</h3>
+            <p>
+              Manajemen stok cloud multi-gudang dengan laporan real-time dan integrasi marketplace.
+            </p>
+            <div class="chips">
+              <span>Next.js</span><span>Node.js</span><span>MongoDB</span><span>Chart.js</span>
+            </div>
+            <button class="btn y more">Lihat detail</button>
+          </div>
+        </article>
+        <article class="pc" style="--c: #0f766e">
+          <button class="front" aria-expanded="false">
+            <span class="pic"
+              ><svg
+                class="shot"
+                viewBox="0 0 240 480"
+                role="img"
+                aria-label="Contoh layar ChatKita"
+                font-family="Instrument Sans,sans-serif"
+              >
+                <rect x="0" y="0" width="240" height="480" rx="36" fill="#05040d" />
+                <rect x="8" y="8" width="224" height="464" rx="30" fill="#f6f5fb" />
+                <rect x="8" y="8" width="224" height="78" rx="30" fill="#0f766e" />
+                <rect x="8" y="56" width="224" height="30" rx="0" fill="#0f766e" />
+                <rect x="85" y="16" width="70" height="18" rx="9" fill="#05040d" />
+                <text
+                  x="24"
+                  y="66"
+                  font-size="16"
+                  fill="#fff"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  ChatKita
+                </text>
+                <rect x="24" y="104" width="180" height="36" rx="16" fill="#fff" />
+                <text
+                  x="36"
+                  y="126"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Halo, sudah cek desainnya?
+                </text>
+                <rect x="66" y="152" width="150" height="36" rx="16" fill="#0f766e" />
+                <text
+                  x="78"
+                  y="174"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Sudah! Keren banget 🔥
+                </text>
+                <rect x="24" y="200" width="114" height="36" rx="16" fill="#fff" />
+                <text
+                  x="36"
+                  y="222"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Rilis besok ya?
+                </text>
+                <rect x="54" y="248" width="162" height="36" rx="16" fill="#0f766e" />
+                <text
+                  x="66"
+                  y="270"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Siap, malam ini deploy.
+                </text>
+                <rect x="24" y="296" width="72" height="36" rx="16" fill="#fff" />
+                <text
+                  x="36"
+                  y="318"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Mantap 👍
+                </text>
+                <rect x="20" y="420" width="200" height="34" rx="17" fill="#fff" />
+                <text
+                  x="36"
+                  y="441"
+                  font-size="10"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Ketik pesan…
+                </text>
+              </svg></span
+            ><strong>ChatKita</strong><small>Pesan instan terenkripsi</small>
+          </button>
+          <div class="detail">
+            <h3>ChatKita</h3>
+            <p>Real-time messaging dengan enkripsi end-to-end dan 1000+ koneksi simultan.</p>
+            <div class="chips"><span>Socket.io</span><span>React</span><span>Redis</span></div>
+            <button class="btn y more">Lihat detail</button>
+          </div>
+        </article>
+        <article class="pc" style="--c: #b8252d">
+          <button class="front" aria-expanded="false">
+            <span class="pic"
+              ><svg
+                class="shot"
+                viewBox="0 0 240 480"
+                role="img"
+                aria-label="Contoh layar LaporKota"
+                font-family="Instrument Sans,sans-serif"
+              >
+                <rect x="0" y="0" width="240" height="480" rx="36" fill="#05040d" />
+                <rect x="8" y="8" width="224" height="464" rx="30" fill="#f6f5fb" />
+                <rect x="8" y="8" width="224" height="78" rx="30" fill="#d9363e" />
+                <rect x="8" y="56" width="224" height="30" rx="0" fill="#d9363e" />
+                <rect x="85" y="16" width="70" height="18" rx="9" fill="#05040d" />
+                <text
+                  x="24"
+                  y="66"
+                  font-size="16"
+                  fill="#fff"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  LaporKota
+                </text>
+                <rect x="20" y="100" width="200" height="130" rx="14" fill="#dfe9df" />
+                <path
+                  d="M20 190L220 130M80 100L130 230M20 130L220 205"
+                  stroke="#fff"
+                  stroke-width="7"
+                  fill="none"
+                />
+                <circle cx="70" cy="150" r="9" fill="#d9363e" stroke="#fff" stroke-width="3" />
+                <circle cx="150" cy="175" r="9" fill="#d9363e" stroke="#fff" stroke-width="3" />
+                <circle cx="180" cy="125" r="9" fill="#d9363e" stroke="#fff" stroke-width="3" />
+                <rect x="20" y="244" width="200" height="48" rx="12" fill="#fff" />
+                <text
+                  x="34"
+                  y="264"
+                  font-size="11"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Jalan berlubang
+                </text>
+                <text
+                  x="34"
+                  y="281"
+                  font-size="10"
+                  fill="#b45309"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Diproses
+                </text>
+                <rect x="20" y="300" width="200" height="48" rx="12" fill="#fff" />
+                <text
+                  x="34"
+                  y="320"
+                  font-size="11"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Lampu jalan mati
+                </text>
+                <text
+                  x="34"
+                  y="337"
+                  font-size="10"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Selesai
+                </text>
+                <rect x="20" y="356" width="200" height="48" rx="12" fill="#fff" />
+                <text
+                  x="34"
+                  y="376"
+                  font-size="11"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Sampah menumpuk
+                </text>
+                <text
+                  x="34"
+                  y="393"
+                  font-size="10"
+                  fill="#c02631"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Baru
+                </text>
+                <rect x="50" y="420" width="140" height="34" rx="17" fill="#d9363e" />
+                <text
+                  x="120"
+                  y="442"
+                  font-size="11"
+                  fill="#fff"
+                  font-weight="700"
+                  text-anchor="middle"
+                >
+                  + Buat Laporan
+                </text>
+              </svg></span
+            ><strong>LaporKota</strong><small>Pengaduan masyarakat</small>
+          </button>
+          <div class="detail">
+            <h3>LaporKota</h3>
+            <p>Tiket otomatis dan status real-time, sehingga warga bisa memantau laporannya.</p>
+            <div class="chips"><span>Laravel</span><span>React Native</span><span>FCM</span></div>
+            <button class="btn y more">Lihat detail</button>
+          </div>
+        </article>
+        <article class="pc" style="--c: #8a6200">
+          <button class="front" aria-expanded="false">
+            <span class="pic"
+              ><svg
+                class="shot"
+                viewBox="0 0 600 380"
+                role="img"
+                aria-label="Contoh dashboard DataViz"
+                font-family="Instrument Sans,sans-serif"
+              >
+                <rect x="0" y="0" width="600" height="380" rx="14" fill="#f6f5fb" />
+                <rect x="0" y="0" width="600" height="30" rx="14" fill="#e4e2f0" />
+                <circle cx="18" cy="15" r="4" fill="#ff5f57" />
+                <circle cx="33" cy="15" r="4" fill="#febc2e" />
+                <circle cx="48" cy="15" r="4" fill="#28c840" />
+                <rect x="190" y="7" width="220" height="16" rx="8" fill="#fff" />
+                <text
+                  x="300"
+                  y="18"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="middle"
+                >
+                  dataviz.id/dashboard
+                </text>
+                <rect x="0" y="30" width="118" height="350" rx="0" fill="#1b1838" />
+                <text
+                  x="16"
+                  y="58"
+                  font-size="14"
+                  fill="#fff"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  DataViz
+                </text>
+                <rect x="8" y="74" width="102" height="24" rx="6" fill="#d99a00" />
+                <text
+                  x="18"
+                  y="90"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Overview
+                </text>
+                <text
+                  x="18"
+                  y="120"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Penjualan
+                </text>
+                <text
+                  x="18"
+                  y="150"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Sumber data
+                </text>
+                <text
+                  x="18"
+                  y="180"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Ekspor
+                </text>
+                <rect x="132" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="144"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Pendapatan
+                </text>
+                <text
+                  x="144"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Rp1,2 M
+                </text>
+                <text
+                  x="144"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +18%
+                </text>
+                <rect x="285" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="297"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Pelanggan
+                </text>
+                <text
+                  x="297"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  3.940
+                </text>
+                <text
+                  x="297"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +240
+                </text>
+                <rect x="438" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="450"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Konversi
+                </text>
+                <text
+                  x="450"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  4,7%
+                </text>
+                <text
+                  x="450"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +0,6%
+                </text>
+                <rect x="132" y="120" width="449" height="140" rx="10" fill="#fff" />
+                <text
+                  x="146"
+                  y="140"
+                  font-size="11"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Tren pendapatan
+                </text>
+                <polygon
+                  points="150,248 150,210 187,196 224,204 261,182 298,190 335,173 372,185 409,166 446,178 483,158 520,170 557,152 557,248"
+                  fill="#d99a00"
+                  opacity=".18"
+                />
+                <polyline
+                  points="150,210 187,196 224,204 261,182 298,190 335,173 372,185 409,166 446,178 483,158 520,170 557,152"
+                  fill="none"
+                  stroke="#d99a00"
+                  stroke-width="3"
+                />
+                <rect x="132" y="270" width="449" height="98" rx="10" fill="#fff" />
+                <circle cx="152" cy="288" r="8" fill="#d99a00" opacity=".3" />
+                <text
+                  x="168"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Google Analytics
+                </text>
+                <text
+                  x="380"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  12 rb baris
+                </text>
+                <rect x="496" y="279" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="291"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Sinkron
+                </text>
+                <circle cx="152" cy="317" r="8" fill="#d99a00" opacity=".3" />
+                <text
+                  x="168"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  PostgreSQL
+                </text>
+                <text
+                  x="380"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  84 rb baris
+                </text>
+                <rect x="496" y="308" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="320"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Sinkron
+                </text>
+                <circle cx="152" cy="346" r="8" fill="#d99a00" opacity=".3" />
+                <text
+                  x="168"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Spreadsheet
+                </text>
+                <text
+                  x="380"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  2 rb baris
+                </text>
+                <rect x="496" y="337" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="349"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Sinkron
+                </text>
+              </svg></span
+            ><strong>DataViz</strong><small>Analitik bisnis</small>
+          </button>
+          <div class="detail">
+            <h3>DataViz</h3>
+            <p>Dashboard dengan visualisasi interaktif yang menggabungkan banyak sumber data.</p>
+            <div class="chips"><span>React</span><span>D3.js</span><span>FastAPI</span></div>
+            <button class="btn y more">Lihat detail</button>
+          </div>
+        </article>
+        <article class="pc" style="--c: #1d4ed8">
+          <button class="front" aria-expanded="false">
+            <span class="pic"
+              ><svg
+                class="shot"
+                viewBox="0 0 600 380"
+                role="img"
+                aria-label="Contoh dashboard KasirKu"
+                font-family="Instrument Sans,sans-serif"
+              >
+                <rect x="0" y="0" width="600" height="380" rx="14" fill="#f6f5fb" />
+                <rect x="0" y="0" width="600" height="30" rx="14" fill="#e4e2f0" />
+                <circle cx="18" cy="15" r="4" fill="#ff5f57" />
+                <circle cx="33" cy="15" r="4" fill="#febc2e" />
+                <circle cx="48" cy="15" r="4" fill="#28c840" />
+                <rect x="190" y="7" width="220" height="16" rx="8" fill="#fff" />
+                <text
+                  x="300"
+                  y="18"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="middle"
+                >
+                  kasirku.id/dashboard
+                </text>
+                <rect x="0" y="30" width="118" height="350" rx="0" fill="#1b1838" />
+                <text
+                  x="16"
+                  y="58"
+                  font-size="14"
+                  fill="#fff"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  KasirKu
+                </text>
+                <rect x="8" y="74" width="102" height="24" rx="6" fill="#2563eb" />
+                <text
+                  x="18"
+                  y="90"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Kasir
+                </text>
+                <text
+                  x="18"
+                  y="120"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Produk
+                </text>
+                <text
+                  x="18"
+                  y="150"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Riwayat
+                </text>
+                <text
+                  x="18"
+                  y="180"
+                  font-size="10"
+                  fill="#fff"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Laporan
+                </text>
+                <rect x="132" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="144"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Omzet hari ini
+                </text>
+                <text
+                  x="144"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Rp3,4 jt
+                </text>
+                <text
+                  x="144"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +9%
+                </text>
+                <rect x="285" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="297"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Struk
+                </text>
+                <text
+                  x="297"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  87
+                </text>
+                <text
+                  x="297"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  +11
+                </text>
+                <rect x="438" y="44" width="143" height="66" rx="10" fill="#fff" />
+                <text
+                  x="450"
+                  y="63"
+                  font-size="9"
+                  fill="#77728f"
+                  font-weight="500"
+                  text-anchor="start"
+                >
+                  Produk
+                </text>
+                <text
+                  x="450"
+                  y="86"
+                  font-size="19"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  214
+                </text>
+                <text
+                  x="450"
+                  y="101"
+                  font-size="9"
+                  fill="#0f9d6e"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  aktif
+                </text>
+                <rect x="132" y="120" width="449" height="140" rx="10" fill="#fff" />
+                <text
+                  x="146"
+                  y="140"
+                  font-size="11"
+                  fill="#1b1838"
+                  font-weight="700"
+                  text-anchor="start"
+                >
+                  Penjualan per jam
+                </text>
+                <rect x="150" y="210" width="20" height="38" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="185" y="196" width="20" height="52" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="220" y="204" width="20" height="44" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="255" y="182" width="20" height="66" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="290" y="190" width="20" height="58" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="325" y="173" width="20" height="75" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="360" y="185" width="20" height="63" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="395" y="166" width="20" height="82" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="430" y="178" width="20" height="70" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="465" y="158" width="20" height="90" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="500" y="170" width="20" height="78" rx="4" fill="#2563eb" opacity="0.45" />
+                <rect x="535" y="152" width="20" height="96" rx="4" fill="#2563eb" opacity="1" />
+                <rect x="132" y="270" width="449" height="98" rx="10" fill="#fff" />
+                <circle cx="152" cy="288" r="8" fill="#2563eb" opacity=".3" />
+                <text
+                  x="168"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Struk #087
+                </text>
+                <text
+                  x="380"
+                  y="292"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  Rp54.000
+                </text>
+                <rect x="496" y="279" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="291"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Lunas
+                </text>
+                <circle cx="152" cy="317" r="8" fill="#2563eb" opacity=".3" />
+                <text
+                  x="168"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Struk #086
+                </text>
+                <text
+                  x="380"
+                  y="321"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  Rp23.000
+                </text>
+                <rect x="496" y="308" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="320"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Lunas
+                </text>
+                <circle cx="152" cy="346" r="8" fill="#2563eb" opacity=".3" />
+                <text
+                  x="168"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="600"
+                  text-anchor="start"
+                >
+                  Struk #085
+                </text>
+                <text
+                  x="380"
+                  y="350"
+                  font-size="10"
+                  fill="#1b1838"
+                  font-weight="500"
+                  text-anchor="end"
+                >
+                  Rp118.000
+                </text>
+                <rect x="496" y="337" width="72" height="17" rx="8" fill="#dcf5ea" />
+                <text
+                  x="532"
+                  y="349"
+                  font-size="9"
+                  fill="#0b7a55"
+                  font-weight="600"
+                  text-anchor="middle"
+                >
+                  Lunas
+                </text>
+              </svg></span
+            ><strong>KasirKu</strong><small>Aplikasi kasir untuk toko</small>
+          </button>
+          <div class="detail">
+            <h3>KasirKu</h3>
+            <p>Catat penjualan, kelola produk, dan lihat laporan harian dari satu layar.</p>
+            <div class="chips"><span>Next.js</span><span>Go</span><span>PostgreSQL</span></div>
+            <button class="btn y more">Lihat detail</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== Tentang ===== -->
+    <section id="about" class="ab">
+      <div>
+        <h2>Tentang saya</h2>
+        <p class="lead">
+          Saya suka membangun produk digital dari nol sampai siap dipakai orang banyak.
+        </p>
+        <p>
+          Di backend, saya mendesain RESTful API, microservices, dan database yang efisien. Di
+          frontend, saya membuat pengalaman yang smooth dan modern dengan React dan ekosistemnya.
+        </p>
+        <p>
+          Kode yang bagus bukan cuma soal jalan, tapi soal keterbacaan, keterpeliharaan, dan
+          kebanggaan.
+        </p>
+        <div class="chips">
+          <span>Clean Architecture</span><span>Problem Solver</span><span>Agile / Scrum</span
+          ><span>Open Source</span><span>Continuous Learning</span><span>Team Player</span>
+        </div>
+      </div>
+      <div class="tiles">
+        <div style="--c: #5b2ee0"><i>📍</i><small>Lokasi</small><b>Malang, Jawa Timur</b></div>
+        <div style="--c: #c94f16">
+          <i>🎓</i><small>Pendidikan</small><b>S1 Teknik Informatika, UB</b>
+        </div>
+        <div style="--c: #0f766e"><i>🗣️</i><small>Bahasa</small><b>Indonesia, English</b></div>
+        <div style="--c: #b8252d">
+          <i>💼</i><small>Status</small><b>Full Time &amp; Freelance</b>
+        </div>
+      </div>
+    </section>
+    <!-- ===== Keahlian ===== -->
+    <section id="skills">
+      <h2>Stack teknologi</h2>
+      <div class="st">
+        <article style="--c: #7c4dff">
+          <i>⚙️</i>
+          <h3>Backend</h3>
+          <p>Server, API, dan logika bisnis</p>
+          <div class="chips">
+            <span>Node.js</span><span>Express.js</span><span>Laravel</span><span>PHP</span
+            ><span>Python</span><span>FastAPI</span><span>REST API</span><span>GraphQL</span
+            ><span>Go</span><span>Gin</span><span>Microservices</span><span>WebSockets</span>
+          </div>
+        </article>
+        <article style="--c: #22b8d6">
+          <i>🎨</i>
+          <h3>Frontend</h3>
+          <p>Antarmuka dan interaksi</p>
+          <div class="chips">
+            <span>React.js</span><span>Next.js</span><span>TypeScript</span><span>Vue.js</span
+            ><span>Nuxt.js</span><span>Tailwind CSS</span><span>HTML5</span><span>CSS3</span
+            ><span>React Native</span><span>Vite</span><span>Zustand</span
+            ><span>Framer Motion</span>
+          </div>
+        </article>
+        <article style="--c: #2fbf87">
+          <i>☁️</i>
+          <h3>Database &amp; DevOps</h3>
+          <p>Data, infrastruktur, dan cloud</p>
+          <div class="chips">
+            <span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span
+            ><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>GCP</span
+            ><span>GitHub Actions</span><span>CI/CD</span><span>Linux</span><span>Nginx</span>
+          </div>
+        </article>
+      </div>
+    </section>
+    <!-- ===== Pengalaman ===== -->
+    <section id="experience">
+      <h2>Pengalaman</h2>
+      <ol class="xp">
+        <li style="--c: #ffd34e">
+          <time>2023 – Sekarang</time>
+          <div>
+            <h3>Senior Full Stack Engineer</h3>
+            <p class="at">PT. Digital Nusantara Teknologi, Malang (Full Time)</p>
+            <p>
+              Memimpin pengembangan platform SaaS berbasis microservices yang melayani 50.000+
+              pengguna aktif. Bertanggung jawab atas arsitektur API, optimasi database, dan
+              dashboard analitik real-time. Memimpin tim 5 engineer.
+            </p>
+            <div class="chips">
+              <span>Node.js</span><span>React.js</span><span>PostgreSQL</span><span>Docker</span
+              ><span>AWS</span><span>Redis</span>
+            </div>
+          </div>
+        </li>
+        <li style="--c: #a78bfa">
+          <time>2022 – 2023</time>
+          <div>
+            <h3>Backend Engineer</h3>
+            <p class="at">Startup Fintech, Surabaya (Remote, Full Time)</p>
+            <p>
+              Membangun sistem payment gateway yang memproses 10.000+ transaksi per hari.
+              Mengintegrasikan Midtrans, Xendit, dan DANA dengan enkripsi end-to-end berlapis.
+            </p>
+            <div class="chips">
+              <span>Laravel</span><span>MySQL</span><span>Redis</span><span>RabbitMQ</span
+              ><span>Kubernetes</span>
+            </div>
+          </div>
+        </li>
+        <li style="--c: #4fd1e8">
+          <time>2021 – 2022</time>
+          <div>
+            <h3>Frontend Developer</h3>
+            <p class="at">CV. Kreatif Digital, Malang (Full Time)</p>
+            <p>
+              Mengembangkan web apps untuk klien e-commerce dan UMKM lokal. Fokus performa, SEO,
+              aksesibilitas. Google PageSpeed Score rata-rata 90+ di semua project.
+            </p>
+            <div class="chips">
+              <span>Vue.js</span><span>Nuxt.js</span><span>Tailwind</span><span>WordPress</span>
+            </div>
+          </div>
+        </li>
+        <li style="--c: #5ee0a8">
+          <time>2020 – 2021</time>
+          <div>
+            <h3>Web Developer Intern</h3>
+            <p class="at">Dinas Kominfo Kota Malang (Magang)</p>
+            <p>
+              Membantu pembangunan aplikasi pengaduan masyarakat berbasis web dan mobile yang
+              digunakan ribuan warga kota, serta sistem informasi internal pemerintahan.
+            </p>
+            <div class="chips">
+              <span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>jQuery</span>
+            </div>
+          </div>
+        </li>
+      </ol>
+    </section>
+    <!-- ===== Kontak ===== -->
+    <section id="contact">
+      <div class="ct">
+        <h2>Mari bangun sesuatu bersama</h2>
+        <p>Punya proyek menarik atau butuh engineer untuk tim Anda? Saya siap ngobrol.</p>
+        <div>
+          <a class="card" href="mailto:gunturwijayae@gmail.com"
+            ><small>Email</small>gunturwijayae@gmail.com</a
+          ><a class="card" href="https://wa.me/62895371043393"
+            ><small>WhatsApp</small>+62 895-3710-43393</a
+          ><a class="card" href="https://www.linkedin.com/in/guntur-wijaya-199311394/"
+            ><small>LinkedIn</small>linkedin.com/in/gunturwijaya</a
+          ><a class="card" href="https://github.com/MuhammadGunturWijaya"
+            ><small>GitHub</small>github.com/gunturwijaya</a
+          >
+        </div>
+      </div>
+    </section>
+    <!-- ===== Footer ===== -->
+    <footer>© 2026 Muhammad Guntur Wijaya, Malang</footer>
+    <script>
+      const c = document.querySelector(".collage");
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+        document
+          .querySelector(".hero")
+          .addEventListener(
+            "mousemove",
+            (e) =>
+              (c.style.transform = `rotateY(${(e.clientX / innerWidth - 0.5) * 14}deg) rotateX(${(0.5 - e.clientY / innerHeight) * 10}deg)`),
+          );
+    </script>
+    <script>
+      const bar = document.querySelector(".bar"),
+        burger = document.querySelector(".burger");
+      const toggle = (open) => {
+        bar.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", open);
+      };
+      burger.onclick = () => toggle(!bar.classList.contains("open"));
+      const links = document.querySelectorAll(".menu a");
+      links.forEach((a) => a.addEventListener("click", () => toggle(false)));
+      const spy = new IntersectionObserver(
+        (items) =>
+          items.forEach((s) => {
+            if (s.isIntersecting)
+              links.forEach((a) =>
+                a.classList.toggle("active", a.getAttribute("href") === "#" + s.target.id),
+              );
+          }),
+        { rootMargin: "-45% 0px -50% 0px" },
+      );
+      document.querySelectorAll("section[id]").forEach((s) => spy.observe(s));
+    </script>
+
+    <dialog id="pop" aria-labelledby="ptitle">
+      <div class="phead">
+        <button class="close" aria-label="Tutup">✕</button>
+        <h3 id="ptitle"></h3>
+        <p></p>
+        <div class="pshot"></div>
+      </div>
+      <div class="pbody">
+        <p class="pdesc"></p>
+        <div class="hl"></div>
+        <h4>Fitur utama</h4>
+        <ul class="feat"></ul>
+        <h4 style="margin-top: 1.5rem">Teknologi</h4>
+        <div class="ptech"></div>
+      </div>
+    </dialog>
+    <script>
+      // Isi detail tiap proyek. Sesuaikan dengan fitur dan angka yang asli.
+      const info = {
+        NusaPay: {
+          hl: [
+            ["15+", "metode bayar"],
+            ["Rp500 jt+", "per bulan"],
+            ["99,9%", "uptime"],
+          ],
+          f: [
+            "QRIS, virtual account, e-wallet",
+            "Dashboard merchant",
+            "Riwayat transaksi",
+            "Pencairan dana",
+          ],
+        },
+        StokPintar: {
+          hl: [
+            ["Cloud", "berbasis SaaS"],
+            ["Multi", "gudang"],
+            ["Live", "laporan"],
+          ],
+          f: [
+            "Stok multi-gudang",
+            "Laporan real-time",
+            "Integrasi marketplace",
+            "Peringatan restok",
+          ],
+        },
+        ChatKita: {
+          hl: [
+            ["1000+", "koneksi simultan"],
+            ["E2E", "enkripsi"],
+            ["Live", "pesan instan"],
+          ],
+          f: ["Pesan real-time", "Enkripsi end-to-end", "Status terkirim", "Obrolan pribadi"],
+        },
+        LaporKota: {
+          hl: [
+            ["Auto", "tiket"],
+            ["Live", "status"],
+            ["Mobile", "aplikasi"],
+          ],
+          f: ["Buat laporan warga", "Tiket otomatis", "Pelacakan status", "Notifikasi push"],
+        },
+        DataViz: {
+          hl: [
+            ["Multi", "sumber data"],
+            ["Interaktif", "grafik"],
+            ["Web", "dashboard"],
+          ],
+          f: [
+            "Grafik interaktif",
+            "Gabung banyak sumber data",
+            "Ringkasan bisnis",
+            "Ekspor laporan",
+          ],
+        },
+        KasirKu: {
+          hl: [
+            ["POS", "kasir toko"],
+            ["Harian", "laporan"],
+            ["Web", "aplikasi"],
+          ],
+          f: ["Catat penjualan", "Kelola produk", "Riwayat struk", "Laporan harian"],
+        },
+      };
+      // ===== TAMBAH PROYEK BARU DI SINI =====
+      // Salin contoh di bawah, hapus tanda //, lalu isi. Satu blok = satu kotak proyek.
+      const PROYEK_BARU = [
+        // {
+        //   nama: "Nama Proyek", jenis: "Deskripsi singkat", kategori: "Web", warna: "#7c3aed",
+        //   deskripsi: "Ceritakan proyeknya dalam satu atau dua kalimat.",
+        //   teknologi: ["React", "Node.js"],
+        //   sorotan: [["10+", "fitur"], ["Web", "aplikasi"], ["2026", "dibuat"]],
+        //   fitur: ["Login pengguna", "Dashboard"],
+        // },
+      ];
+      const works = document.querySelector(".works");
+      // Kategori untuk 6 proyek yang sudah ada
+      const KATEGORI = ["Web", "Web", "Mobile", "Mobile", "Web", "Web"];
+      works.querySelectorAll(".pc").forEach((c, i) => (c.dataset.kat = KATEGORI[i]));
+
+      PROYEK_BARU.forEach((x) => {
+        const file = x.nama.toLowerCase().replace(/\s+/g, "-");
+        info[x.nama] = { hl: x.sorotan, f: x.fitur };
+        works.insertAdjacentHTML(
+          "beforeend",
+          `<article class="pc" style="--c: ${x.warna}" data-kat="${x.kategori}">
+          <button class="front" aria-expanded="false">
+            <span class="pic">
+              <svg class="shot" viewBox="0 0 600 380" role="img" aria-label="${x.nama}">
+                <rect width="600" height="380" rx="16" fill="#f6f5fb"/>
+                <text x="300" y="205" text-anchor="middle" font-size="44" font-weight="700" fill="#1b1838">${x.nama}</text>
+              </svg>
+              <img class="cover" src="../images/${file}-1.png" alt="" onerror="this.remove()">
+            </span><strong>${x.nama}</strong><small>${x.jenis}</small>
+          </button>
+          <div class="detail"><h3>${x.nama}</h3><p>${x.deskripsi}</p>
+            <div class="chips">${x.teknologi.map((t) => `<span>${t}</span>`).join("")}</div>
+            <button class="btn y more">Lihat detail</button></div>
+        </article>`,
+        );
+      });
+
+      // ===== Popup "Lihat semua" =====
+      const semua = [...works.querySelectorAll(".pc")];
+      semua.forEach((c, i) => (c.hidden = i >= 6)); // halaman utama cukup 6 kotak
+      const judul = document.querySelector("#projects h2");
+      judul.insertAdjacentHTML("beforebegin", '<div class="phd"></div>');
+      const kepala = document.querySelector(".phd");
+      kepala.append(judul);
+      kepala.insertAdjacentHTML(
+        "beforeend",
+        `<button class="lihat">Lihat semua <b>${semua.length}</b></button>`,
+      );
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `<dialog id="all" aria-labelledby="alljudul">
+        <div class="ahead">
+          <div><h3 id="alljudul">Semua proyek</h3><p class="jml"></p></div>
+          <div class="seg"></div>
+          <button class="tutup" aria-label="Tutup">✕</button>
+        </div>
+        <div class="agrid works"></div>
+      </dialog>`,
+      );
+      const all = document.getElementById("all");
+      const IKON = { Semua: "✨", Web: "🖥️", Mobile: "📱" };
+      let dariDaftar = false;
+
+      function isiDaftar(filter) {
+        const cocok = semua.filter((c) => filter === "Semua" || c.dataset.kat === filter);
+        all.querySelector(".jml").textContent =
+          `${cocok.length} proyek ${filter === "Semua" ? "terdaftar" : "kategori " + filter}`;
+        all.querySelector(".seg").replaceChildren(
+          ...["Semua", ...new Set(semua.map((c) => c.dataset.kat))].map((k) => {
+            const b = document.createElement("button");
+            b.textContent = `${IKON[k] || "📁"} ${k}`;
+            b.className = k === filter ? "on" : "";
+            b.onclick = () => isiDaftar(k);
+            return b;
+          }),
+        );
+        all.querySelector(".agrid").replaceChildren(
+          ...cocok.map((asli, i) => {
+            // Salinan persis dari kotak di halaman utama
+            const card = asli.cloneNode(true);
+            card.hidden = false;
+            card.classList.remove("open");
+            card.style.setProperty("--d", `${i * 70}ms`);
+            card.addEventListener("click", (e) => {
+              if (e.target.closest(".more")) {
+                dariDaftar = true;
+                all.close();
+                asli.querySelector(".more").click();
+              } else if (!matchMedia("(hover: hover)").matches) {
+                const buka = !card.classList.contains("open");
+                all.querySelectorAll(".pc").forEach((c) => c.classList.remove("open"));
+                card.classList.toggle("open", buka);
+                if (!buka) document.activeElement.blur();
+              }
+            });
+            return card;
+          }),
+        );
+        all.scrollTop = 0;
+      }
+      kepala.querySelector(".lihat").onclick = () => {
+        isiDaftar("Semua");
+        all.showModal();
+      };
+      all.querySelector(".tutup").onclick = () => all.close();
+      all.onclick = (e) => {
+        if (e.target === all) all.close();
+      };
+      // Setelah menutup detail, kembali ke daftar
+      document.getElementById("pop").addEventListener("close", () => {
+        if (dariDaftar) all.showModal();
+        dariDaftar = false;
+      });
+
+      const pop = document.getElementById("pop");
+      const q = (s) => pop.querySelector(s);
+      document.querySelectorAll(".pc").forEach((card) => {
+        card.querySelector(".more").onclick = () => {
+          const name = card.querySelector("h3").textContent.trim();
+          pop.style.setProperty("--c", card.style.getPropertyValue("--c"));
+          q("#ptitle").textContent = name;
+          q(".phead p").textContent = card.querySelector(".front small").textContent;
+          q(".pdesc").textContent = card.querySelector(".detail p").textContent;
+          buildGallery(name, card.querySelector(".shot"));
+          q(".ptech").replaceChildren(card.querySelector(".chips").cloneNode(true));
+          q(".hl").innerHTML = info[name].hl.map(([a, b]) => `<div><b>${a}</b>${b}</div>`).join("");
+          q(".feat").innerHTML = info[name].f.map((x) => `<li>${x}</li>`).join("");
+          pop.showModal();
+          pop.scrollTop = 0;
+        };
+      });
+      q(".close").onclick = () => pop.close();
+      pop.onclick = (e) => {
+        if (e.target === pop) pop.close();
+      };
+    </script>
+    <script>
+      // Ringkasan angka di panel, dan buka-tutup dengan ketukan untuk layar sentuh
+      const cards = document.querySelectorAll(".pc");
+      cards.forEach((card) => {
+        const stats = info[card.querySelector("h3").textContent.trim()].hl;
+        card
+          .querySelector(".detail p")
+          .insertAdjacentHTML(
+            "afterend",
+            `<div class="mini">${stats.map(([a, b]) => `<span><b>${a}</b>${b}</span>`).join("")}</div>`,
+          );
+        card.addEventListener("click", (e) => {
+          if (e.target.closest(".more") || matchMedia("(hover: hover)").matches) return;
+          const open = !card.classList.contains("open");
+          cards.forEach((c) => c.classList.toggle("open", c === card && open));
+          if (!open) document.activeElement.blur();
+        });
+      });
+    </script>
+    <script>
+      // ===== Galeri proyek =====
+      // Taruh gambar di folder ini dengan nama: nusapay-1.png, nusapay-2.png, dst.
+      const FOLDER = "../images/";
+      const JUMLAH = 4; // jumlah gambar per proyek
+      let track,
+        slides,
+        thumbs,
+        aktif = 0;
+
+      function go(i, smooth = true) {
+        aktif = Math.max(0, Math.min(i, slides.length - 1));
+        const s = slides[aktif];
+        track.scrollTo({
+          left: s.offsetLeft - (track.clientWidth - s.offsetWidth) / 2,
+          behavior: smooth ? "smooth" : "instant",
+        });
+        tandai(aktif);
+      }
+      function tandai(i) {
+        aktif = i;
+        slides.forEach((s, n) => s.classList.toggle("on", n === i));
+        thumbs.forEach((t, n) => t.classList.toggle("on", n === i));
+        q(".prev").disabled = i === 0;
+        q(".next").disabled = i === slides.length - 1;
+      }
+      const gambar = (src, alt) =>
+        `<img src="${src}" alt="${alt}" draggable="false" onerror="this.remove()">`;
+
+      function buildGallery(name, mockup) {
+        const files = Array.from(
+          { length: JUMLAH },
+          (_, i) => `${name.toLowerCase().replace(/\s+/g, "-")}-${i + 1}.png`,
+        );
+        q(".pshot").innerHTML = `<div class="gal">
+      <div class="track"></div>
+      <button class="nav-g prev" aria-label="Gambar sebelumnya">‹</button>
+      <button class="nav-g next" aria-label="Gambar berikutnya">›</button>
+      <div class="thumbs">${files.map((f, i) => `<button aria-label="Gambar ${i + 1}">${i + 1}${gambar(FOLDER + f, "")}</button>`).join("")}</div>
+    </div>`;
+        track = q(".track");
+        files.forEach((f, i) => {
+          const s = document.createElement("div");
+          s.className = "slide";
+          s.append(mockup.cloneNode(true));
+          s.insertAdjacentHTML(
+            "beforeend",
+            `<em>Contoh tampilan. Ganti dengan ${f}</em>${gambar(FOLDER + f, `${name}, gambar ${i + 1}`)}`,
+          );
+          track.append(s);
+        });
+        slides = [...track.children];
+        thumbs = [...pop.querySelectorAll(".thumbs button")];
+        thumbs.forEach((t, i) => (t.onclick = () => go(i)));
+        q(".prev").onclick = () => go(aktif - 1);
+        q(".next").onclick = () => go(aktif + 1);
+
+        // Geser dengan jari (bawaan browser) dan tandai gambar yang di tengah
+        let drag = null;
+        track.onscroll = () => {
+          const mid = track.scrollLeft + track.clientWidth / 2;
+          const jarak = slides.map((s) => Math.abs(s.offsetLeft + s.offsetWidth / 2 - mid));
+          tandai(jarak.indexOf(Math.min(...jarak)));
+        };
+        // Geser dengan mouse
+        track.onpointerdown = (e) => {
+          if (e.pointerType !== "mouse") return;
+          drag = { x: e.clientX, left: track.scrollLeft, mulai: aktif };
+          track.classList.add("drag");
+          track.setPointerCapture(e.pointerId);
+        };
+        track.onpointermove = (e) => {
+          if (drag) track.scrollLeft = drag.left - (e.clientX - drag.x);
+        };
+        track.onpointerup = track.onpointercancel = (e) => {
+          if (!drag) return;
+          const dx = e.clientX - drag.x;
+          const tujuan = Math.abs(dx) > 50 && aktif === drag.mulai ? aktif - Math.sign(dx) : aktif;
+          drag = null;
+          track.classList.remove("drag");
+          go(tujuan);
+        };
+        requestAnimationFrame(() => go(0, false));
+      }
+      document.getElementById("pop").addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") go(aktif - 1);
+        if (e.key === "ArrowRight") go(aktif + 1);
+      });
+    </script>
+    <script src="tambahan.js"></script>
+  </body>
 </html>
