@@ -212,7 +212,7 @@
     .sisi{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1.5rem;
       border-radius:26px;backface-visibility:hidden;box-shadow:0 24px 50px rgba(74,34,201,.28)}
     .dpn{background:#fff;color:#18123d}
-    .blk{background:linear-gradient(135deg,#ffd34e,#ff9f6b 45%,#c7a8ff);color:#18123d;transform:rotateY(180deg)}
+    .blk{background:#ffd34e url(../images/fotoku.jpg) center/cover no-repeat;transform:rotateY(180deg)}
     .foto{width:150px;height:180px;border-radius:999px 999px 18px 18px;background:#4a22c9 url(../images/fotojas.png) top/cover;border:6px solid #ffd34e}
     .sisi strong{font:800 1.4rem/1.2 "Bricolage Grotesque",sans-serif}
     .blk strong{font-size:4rem}
@@ -225,8 +225,8 @@
       <p>Ketuk kartunya untuk membalik.</p></div>
     <div class="gantung"><div class="tali"></div><div class="jepit"></div>
       <button class="ktm" aria-pressed="false" aria-label="Balik kartu"><span>
-        <span class="sisi dpn"><span class="foto"></span><strong>Muhammad Guntur Wijaya</strong><span>D4 Teknik Informatika</span></span>
-        <span class="sisi blk"><span>Politeknik Negeri Jember</span><strong>3,81</strong><span>2022 – 2026</span></span>
+        <span class="sisi dpn"><span class="foto"></span><strong>Muhammad Guntur Wijaya</strong><span>D4 Teknik Informatika <br> Politeknik Negeri Jember</span></span>
+        <span class="sisi blk" role="img" aria-label="Foto Muhammad Guntur Wijaya"></span>
       </span></button></div>`;
   const ktm = ipk.querySelector(".ktm");
   ktm.onclick = () => ktm.setAttribute("aria-pressed", ktm.getAttribute("aria-pressed") !== "true");
@@ -255,8 +255,6 @@
     #about .lead,#experience time{color:#4a22c9}
     #about .chips span,#experience .chips span{border-color:rgba(74,34,201,.35)}
     #about .tiles div{color:#fff}
-    #skills .st article{color:#18123d;background:#fff;border:0;border-top:8px solid var(--c)}
-    #skills .st .chips span{background:color-mix(in srgb,var(--c) 14%,#fff)}
     #experience .xp li>div{background:#fff;box-shadow:0 14px 34px rgba(74,34,201,.14)}
     #experience .at{color:#5d5784}
     #experience .xp li::before{background:rgba(74,34,201,.25)}
@@ -266,4 +264,60 @@
     #certificates .sr small{color:#5d5784}
     #certificates .md b{border-color:#fff}
   </style>`);
+
+    // ===== Stack Teknologi: baris kategori + ikon =====
+  document.head.insertAdjacentHTML("beforeend", `<style>
+    #skills .st{display:none}
+    .tk{max-width:1180px;margin:2rem auto 0;display:grid;gap:1rem}
+    .br{display:grid;grid-template-columns:220px minmax(0,1fr);gap:1.4rem;align-items:center;padding:.6rem;border-radius:24px;
+      background:color-mix(in srgb,var(--c) 10%,#fff)}
+    .kt{align-self:stretch;display:flex;align-items:center;gap:.7rem;padding:1rem 1.4rem 1rem 1rem;color:#fff;border-radius:18px;
+      background:linear-gradient(135deg,var(--c),var(--c2));clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%)}
+    .kt i{font-style:normal;font-size:2rem}
+    .kt h3{margin:0;font-size:1.05rem;line-height:1.2;color:#fff}
+    .kt small{display:block;margin-top:.3rem;font-size:.75rem}
+    .br ul{display:flex;margin:0;padding:0;list-style:none}
+    .br li{position:relative;flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:.5rem;transition:translate .2s}
+    .br li:hover{translate:0 -5px}
+    .br li:not(:last-child)::after{content:"";position:absolute;top:27px;left:50%;width:100%;height:2px;background:var(--c)}
+    .ik{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;
+      border:2px solid color-mix(in srgb,var(--c) 35%,#fff);box-shadow:0 6px 14px rgba(24,18,61,.12);font-size:1.5rem;color:#18123d}
+    .ik img{width:32px;height:32px;object-fit:contain}
+    .nm{padding:.3rem .45rem;border-radius:8px;background:color-mix(in srgb,var(--c) 16%,#fff);color:#18123d;
+      font-size:.72rem;font-weight:700;line-height:1.2;text-align:center;max-width:95%}
+    @media (max-width:1000px){
+      .br{grid-template-columns:1fr;gap:1rem}
+      .kt{clip-path:none}
+      .br ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(82px,1fr));gap:1rem .3rem;padding-bottom:.5rem}
+      .br li::after{display:none}
+    }
+  </style>`);
+
+  // [judul, subjudul, ikon, warna1, warna2, daftar "Nama:kode-devicon atau emoji"]
+  const TK = [
+    ["Backend Development", "Logic & Workflow", "⚙️", "#5b2ee0", "#7c4dff",
+      "Node.js:nodejs,NestJS:nestjs,Express.js:express,Laravel:laravel,PHP:php,Golang:go,REST API:🔗,Firebase:firebase"],
+    ["Frontend & Mobile", "User Experience", "💻", "#1d4ed8", "#0ea5e9",
+      "HTML5:html5,CSS3:css3,JavaScript:javascript,React.js:react,Flutter:flutter,Dart:dart,Responsive Design:📱,UI/UX Design:🎨,Figma:figma"],
+    ["Database & Infrastructure", "Data & Hosting", "🗄️", "#0f766e", "#14b8a6",
+      "PostgreSQL:postgresql,MySQL:mysql,MongoDB:mongodb,SQLite:sqlite,Git:git,GitHub:github,GitLab:gitlab,Postman:postman,VPS:☁️,Shared Hosting:🌐"],
+    ["AI & Machine Learning", "Intelligent Solution", "🧠", "#db2777", "#f97316",
+      "Python:python,Machine Learning:🤖,Regression:📈,Support Vector Regression:📊,Basic NLP:💬,LLM:✨,RAG:🔍"],
+  ];
+
+  const ikonTek = (kode) =>
+    /^[a-z0-9]+$/.test(kode)
+      ? `<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@2.16.0/icons/${kode}/${kode}-original.svg" alt="">`
+      : kode;
+  const tk = document.createElement("div");
+  tk.className = "tk";
+  tk.innerHTML = TK.map(([judul, sub, ikon, c, c2, daftar]) =>
+    `<div class="br" style="--c:${c};--c2:${c2}">
+      <div class="kt"><i aria-hidden="true">${ikon}</i><div><h3>${judul}</h3><small>${sub}</small></div></div>
+      <ul>${daftar.split(",").map((d) => {
+        const [nama, kode] = d.split(":");
+        return `<li><span class="ik" aria-hidden="true">${ikonTek(kode)}</span><span class="nm">${nama}</span></li>`;
+      }).join("")}</ul></div>`,
+  ).join("");
+  document.querySelector("#skills .st").after(tk);
 })();

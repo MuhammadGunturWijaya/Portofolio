@@ -57,6 +57,20 @@
         font-weight: 800;
         font-size: 1.2rem;
       }
+
+      .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+}
       /* === Hero === */
       .hero {
         display: grid;
@@ -1343,7 +1357,10 @@
   <body>
     <!-- ===== Navigasi ===== -->
     <nav class="bar">
-      <a class="logo" href="#"><i>GW</i>Guntur Wijaya</a>
+      <a class="logo" href="#">
+    <img src="../images/fotojas.png" alt="Guntur Wijaya">
+    Muhammad Guntur Wijaya
+</a>
       <button class="burger" aria-label="Buka menu" aria-expanded="false">☰</button>
       <div class="menu">
         <a href="#projects">Proyek</a><a href="#about">Tentang</a><a href="#skills">Keahlian</a
@@ -1357,14 +1374,15 @@
         <p>Backend Engineer. Terbuka untuk kerja.</p>
         <h1>Muhammad Guntur <em>Wijaya</em></h1>
         <p>
-          Software engineer dengan 4+ tahun pengalaman membangun aplikasi yang beneran dipakai
-          orang, dari arsitektur backend yang solid sampai UI yang bikin orang betah.
+          Software Developer yang berfokus pada Backend dan Full-Stack Development. Terbiasa membangun aplikasi web dan mobile, merancang API, mengelola database, serta mengembangkan solusi berbasis AI dan Machine Learning.
         </p>
         <div class="facts">
-          <span><b>4+</b>tahun</span><span><b>30+</b>proyek</span><span><b>15+</b>klien</span>
+          
         </div>
         <a class="btn y" href="#projects">Lihat proyek</a
-        ><a class="btn" href="cv-guntur.pdf" download>Download CV</a>
+        ><a class="btn" href="../CV_Muhammad_Guntur_Wijaya.pdf" download="CV-Guntur-Wijaya.pdf">
+    <i class="fas fa-download"></i> Download CV
+</a>
       </div>
       <div class="hr">
         <div class="collage me">
@@ -1376,7 +1394,7 @@
               onerror="this.remove()"
             />
           </div>
-          <span class="tagf t1">🎓 S1 Teknik Informatika, UB</span
+          <span class="tagf t1">🎓 S1 Teknik Informatika, POLIJE</span
           ><span class="tagf t2">🟢 Terbuka untuk kerja</span>
         </div>
       </div>
@@ -1384,7 +1402,7 @@
 
     <!-- ===== Proyek ===== -->
     <section id="projects">
-      <h2>Yang sudah saya bangun</h2>
+      <h2>Proyek</h2>
       <div class="works">
         <article class="pc" style="--c: #5b2ee0">
           <button class="front" aria-expanded="false">
@@ -2833,138 +2851,208 @@
     </section>
 
     <!-- ===== Tentang ===== -->
-    <section id="about" class="ab">
-      <div>
-        <h2>Tentang saya</h2>
-        <p class="lead">
-          Saya suka membangun produk digital dari nol sampai siap dipakai orang banyak.
-        </p>
-        <p>
-          Di backend, saya mendesain RESTful API, microservices, dan database yang efisien. Di
-          frontend, saya membuat pengalaman yang smooth dan modern dengan React dan ekosistemnya.
-        </p>
-        <p>
-          Kode yang bagus bukan cuma soal jalan, tapi soal keterbacaan, keterpeliharaan, dan
-          kebanggaan.
-        </p>
-        <div class="chips">
-          <span>Clean Architecture</span><span>Problem Solver</span><span>Agile / Scrum</span
-          ><span>Open Source</span><span>Continuous Learning</span><span>Team Player</span>
-        </div>
-      </div>
-      <div class="tiles">
-        <div style="--c: #5b2ee0"><i>📍</i><small>Lokasi</small><b>Malang, Jawa Timur</b></div>
-        <div style="--c: #c94f16">
-          <i>🎓</i><small>Pendidikan</small><b>S1 Teknik Informatika, UB</b>
-        </div>
-        <div style="--c: #0f766e"><i>🗣️</i><small>Bahasa</small><b>Indonesia, English</b></div>
-        <div style="--c: #b8252d">
-          <i>💼</i><small>Status</small><b>Full Time &amp; Freelance</b>
-        </div>
-      </div>
-    </section>
+    
+<section id="about" class="ab">
+  <div>
+    <h2>Tentang Saya</h2>
+    <p class="lead">
+      Saya adalah lulusan Teknik Informatika yang memiliki ketertarikan dalam membangun solusi digital melalui teknologi.
+    </p>
+    <p>
+      Saya berfokus pada Backend dan Full-Stack Development, mulai dari membangun RESTful API, mengembangkan aplikasi web dan mobile, hingga merancang serta mengelola database. Saya juga memiliki ketertarikan pada Artificial Intelligence dan Machine Learning.
+    </p>
+    <p>
+      Bagi saya, pengembangan software bukan hanya tentang membuat aplikasi berjalan, tetapi juga menciptakan solusi yang efektif, terstruktur, mudah dikembangkan, dan memberikan manfaat nyata.
+    </p>
+    <div class="chips">
+      <span>Backend Development</span>
+      <span>Full-Stack Development</span>
+      <span>Problem Solving</span>
+      <span>Database Management</span>
+      <span>AI & Machine Learning</span>
+      <span>Continuous Learning</span>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div style="--c: #5b2ee0">
+      <i>📍</i><small>Lokasi</small><b>Balikpapan, Kalimantan Timur</b>
+    </div>
+    <div style="--c: #c94f16">
+      <i>🎓</i><small>Pendidikan</small>
+      <b>D4 Teknik Informatika</b>
+      <small>Politeknik Negeri Jember</small>
+    </div>
+    <div style="--c: #0f766e">
+      <i>🗣️</i><small>Bahasa</small><b>Indonesia, English</b>
+    </div>
+    <div style="--c: #b8252d">
+      <i>💼</i><small>Status</small><b>Fresh Graduate</b>
+    </div>
+  </div>
+</section>
+
     <!-- ===== Keahlian ===== -->
-    <section id="skills">
-      <h2>Stack teknologi</h2>
-      <div class="st">
-        <article style="--c: #7c4dff">
-          <i>⚙️</i>
-          <h3>Backend</h3>
-          <p>Server, API, dan logika bisnis</p>
-          <div class="chips">
-            <span>Node.js</span><span>Express.js</span><span>Laravel</span><span>PHP</span
-            ><span>Python</span><span>FastAPI</span><span>REST API</span><span>GraphQL</span
-            ><span>Go</span><span>Gin</span><span>Microservices</span><span>WebSockets</span>
-          </div>
-        </article>
-        <article style="--c: #22b8d6">
-          <i>🎨</i>
-          <h3>Frontend</h3>
-          <p>Antarmuka dan interaksi</p>
-          <div class="chips">
-            <span>React.js</span><span>Next.js</span><span>TypeScript</span><span>Vue.js</span
-            ><span>Nuxt.js</span><span>Tailwind CSS</span><span>HTML5</span><span>CSS3</span
-            ><span>React Native</span><span>Vite</span><span>Zustand</span
-            ><span>Framer Motion</span>
-          </div>
-        </article>
-        <article style="--c: #2fbf87">
-          <i>☁️</i>
-          <h3>Database &amp; DevOps</h3>
-          <p>Data, infrastruktur, dan cloud</p>
-          <div class="chips">
-            <span>PostgreSQL</span><span>MySQL</span><span>MongoDB</span><span>Redis</span
-            ><span>Docker</span><span>Kubernetes</span><span>AWS</span><span>GCP</span
-            ><span>GitHub Actions</span><span>CI/CD</span><span>Linux</span><span>Nginx</span>
-          </div>
-        </article>
+
+<section id="skills">
+  <h2>Stack Teknologi</h2>
+  <div class="st">
+
+    <article style="--c: #7c4dff">
+      <i>⚙️</i>
+      <h3>Backend Development</h3>
+      <p>Pengembangan server, API, dan logika bisnis aplikasi</p>
+      <div class="chips">
+        <span>Node.js</span>
+        <span>NestJS</span>
+        <span>Express.js</span>
+        <span>Laravel</span>
+        <span>PHP</span>
+        <span>Golang</span>
+        <span>REST API</span>
+        <span>Firebase</span>
       </div>
-    </section>
+    </article>
+
+    <article style="--c: #22b8d6">
+      <i>🎨</i>
+      <h3>Frontend & Mobile</h3>
+      <p>Pengembangan antarmuka web dan aplikasi mobile</p>
+      <div class="chips">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>React.js</span>
+        <span>Flutter</span>
+        <span>Dart</span>
+        <span>Responsive Design</span>
+        <span>UI/UX Design</span>
+        <span>Figma</span>
+      </div>
+    </article>
+
+    <article style="--c: #2fbf87">
+      <i>🗄️</i>
+      <h3>Database & Infrastructure</h3>
+      <p>Pengelolaan data, version control, dan deployment</p>
+      <div class="chips">
+        <span>PostgreSQL</span>
+        <span>MySQL</span>
+        <span>MongoDB</span>
+        <span>SQLite</span>
+        <span>Git</span>
+        <span>GitHub</span>
+        <span>GitLab</span>
+        <span>Postman</span>
+        <span>VPS</span>
+        <span>Shared Hosting</span>
+      </div>
+    </article>
+
+    <article style="--c: #e69b32">
+      <i>🤖</i>
+      <h3>AI & Machine Learning</h3>
+      <p>Eksplorasi kecerdasan buatan dan pengolahan data</p>
+      <div class="chips">
+        <span>Python</span>
+        <span>Machine Learning</span>
+        <span>Regression</span>
+        <span>Support Vector Regression</span>
+        <span>Basic NLP</span>
+        <span>LLM</span>
+        <span>RAG</span>
+      </div>
+    </article>
+
+  </div>
+</section>
+
     <!-- ===== Pengalaman ===== -->
     <section id="experience">
-      <h2>Pengalaman</h2>
-      <ol class="xp">
-        <li style="--c: #ffd34e">
-          <time>2023 – Sekarang</time>
-          <div>
-            <h3>Senior Full Stack Engineer</h3>
-            <p class="at">PT. Digital Nusantara Teknologi, Malang (Full Time)</p>
-            <p>
-              Memimpin pengembangan platform SaaS berbasis microservices yang melayani 50.000+
-              pengguna aktif. Bertanggung jawab atas arsitektur API, optimasi database, dan
-              dashboard analitik real-time. Memimpin tim 5 engineer.
-            </p>
-            <div class="chips">
-              <span>Node.js</span><span>React.js</span><span>PostgreSQL</span><span>Docker</span
-              ><span>AWS</span><span>Redis</span>
-            </div>
-          </div>
-        </li>
-        <li style="--c: #a78bfa">
-          <time>2022 – 2023</time>
-          <div>
-            <h3>Backend Engineer</h3>
-            <p class="at">Startup Fintech, Surabaya (Remote, Full Time)</p>
-            <p>
-              Membangun sistem payment gateway yang memproses 10.000+ transaksi per hari.
-              Mengintegrasikan Midtrans, Xendit, dan DANA dengan enkripsi end-to-end berlapis.
-            </p>
-            <div class="chips">
-              <span>Laravel</span><span>MySQL</span><span>Redis</span><span>RabbitMQ</span
-              ><span>Kubernetes</span>
-            </div>
-          </div>
-        </li>
-        <li style="--c: #4fd1e8">
-          <time>2021 – 2022</time>
-          <div>
-            <h3>Frontend Developer</h3>
-            <p class="at">CV. Kreatif Digital, Malang (Full Time)</p>
-            <p>
-              Mengembangkan web apps untuk klien e-commerce dan UMKM lokal. Fokus performa, SEO,
-              aksesibilitas. Google PageSpeed Score rata-rata 90+ di semua project.
-            </p>
-            <div class="chips">
-              <span>Vue.js</span><span>Nuxt.js</span><span>Tailwind</span><span>WordPress</span>
-            </div>
-          </div>
-        </li>
-        <li style="--c: #5ee0a8">
-          <time>2020 – 2021</time>
-          <div>
-            <h3>Web Developer Intern</h3>
-            <p class="at">Dinas Kominfo Kota Malang (Magang)</p>
-            <p>
-              Membantu pembangunan aplikasi pengaduan masyarakat berbasis web dan mobile yang
-              digunakan ribuan warga kota, serta sistem informasi internal pemerintahan.
-            </p>
-            <div class="chips">
-              <span>PHP</span><span>MySQL</span><span>Bootstrap</span><span>jQuery</span>
-            </div>
-          </div>
-        </li>
-      </ol>
-    </section>
+  <h2>Pengalaman & Proyek</h2>
+  <ol class="xp">
+
+    <li style="--c: #ffd34e">
+      <time>2025 – 2026</time>
+      <div>
+        <h3>UI/UX Designer & Full-Stack Developer</h3>
+        <p class="at">Proyek Sistem Manajemen Inventaris UD Mekar Jaya</p>
+        <p>
+          Merancang dan mengembangkan sistem manajemen inventaris untuk membantu
+          proses pencatatan stok, pengelolaan barang, dan transaksi penjualan.
+          Melakukan perancangan UI/UX menggunakan pendekatan Human Centered Design,
+          membangun prototipe interaktif, serta mengimplementasikan sistem berbasis web.
+        </p>
+        <div class="chips">
+          <span>UI/UX Design</span>
+          <span>Figma</span>
+          <span>Human Centered Design</span>
+          <span>Web Development</span>
+          <span>Database</span>
+        </div>
+      </div>
+    </li>
+
+    <li style="--c: #a78bfa">
+      <time>2025</time>
+      <div>
+        <h3>Backend Developer</h3>
+        <p class="at">Proyek Warehouse Management BPBD</p>
+        <p>
+          Mengembangkan sistem pengelolaan gudang untuk mendukung pencatatan
+          dan pengelolaan data inventaris. Berfokus pada pengembangan backend,
+          integrasi database, serta pengelolaan data menggunakan REST API.
+        </p>
+        <div class="chips">
+          <span>NestJS</span>
+          <span>MongoDB</span>
+          <span>Firebase</span>
+          <span>REST API</span>
+        </div>
+      </div>
+    </li>
+
+    <li style="--c: #4fd1e8">
+      <time>2024 – 2025</time>
+      <div>
+        <h3>Full-Stack Developer</h3>
+        <p class="at">Proyek Sistem Informasi SPI</p>
+        <p>
+          Mengembangkan aplikasi sistem informasi berbasis web dan mobile.
+          Terlibat dalam pengembangan fitur aplikasi, pengelolaan database,
+          integrasi backend, serta implementasi antarmuka pengguna.
+        </p>
+        <div class="chips">
+          <span>Laravel</span>
+          <span>Flutter</span>
+          <span>MySQL</span>
+          <span>REST API</span>
+        </div>
+      </div>
+    </li>
+
+    <li style="--c: #5ee0a8">
+      <time>2026 – Sekarang</time>
+      <div>
+        <h3>IT Intern</h3>
+        <p class="at">PT Maxxima Hersam Solusi · Maganghub Kemenaker</p>
+        <p>
+          Mengikuti program pemagangan pada bidang IT melalui Maganghub
+          Kementerian Ketenagakerjaan. Mengembangkan pengetahuan dan
+          keterampilan profesional serta beradaptasi dengan kebutuhan
+          dan proses kerja di lingkungan perusahaan.
+        </p>
+        <div class="chips">
+          <span>IT Development</span>
+          <span>Problem Solving</span>
+          <span>Teamwork</span>
+          <span>Professional Development</span>
+        </div>
+      </div>
+    </li>
+
+  </ol>
+</section>
     <!-- ===== Kontak ===== -->
     <section id="contact">
       <div class="ct">
@@ -2984,7 +3072,7 @@
       </div>
     </section>
     <!-- ===== Footer ===== -->
-    <footer>© 2026 Muhammad Guntur Wijaya, Malang</footer>
+    <footer>© 2026 Muhammad Guntur Wijaya, Balikpapan</footer>
     <script>
       const c = document.querySelector(".collage");
       if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
