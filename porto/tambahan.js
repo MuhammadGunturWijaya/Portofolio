@@ -2,71 +2,125 @@
 (() => {
   const TAMPILKAN_CONTOH = false; // true = 6 proyek lama ikut tampil
 
+  // Gambar khusus per proyek. Proyek lain tetap pakai ../images/nama-proyek-1.png dst.
+  const GAMBAR = {
+    "IT Service Desk & Asset Management": ["", "2", "3", "4"].map((n) =>
+      encodeURI(`../images/IT Service Desk & Asset Management/it-service-assets${n}.png`)),
+  };
+
   // [nama, jenis, kategori, warna, ikon, deskripsi, teknologi, fitur, tahun]
   const P = [
-    ["IT Service Desk", "Tiket IT dan manajemen aset", "Web", "#5b2ee0", "🛠️",
-      "Sistem web terpusat untuk mengelola tiket dukungan IT, aset perangkat keras, dan catatan pemeliharaan.",
+    ["IT Service Desk & Asset Management", "IT Service Desk dan Manajemen Aset", "Web", "#5b2ee0", "🛠️",
+      "Sistem web terpusat untuk mengelola tiket dukungan IT, inventaris perangkat keras, dan riwayat pemeliharaan aset perusahaan.",
       "NestJS,PostgreSQL,React,Docker,REST API",
-      ["Kelola tiket dukungan IT", "Inventaris aset perangkat keras", "Catatan pemeliharaan", "Hak akses berbasis peran (RBAC)", "Dashboard permintaan dukungan", "Pantau kondisi aset dan pemeliharaan"], 2026],
-    ["SPI Pengawasan", "Sistem pengawasan internal", "Mobile", "#b8252d", "🛡️",
-      "Aplikasi web untuk data dokumen, kecelakaan kerja, dan survei, dilengkapi aplikasi mobile untuk pengaduan.",
-      "Laravel,MySQL,Flutter,REST API",
-      ["Data dokumen", "Data kecelakaan kerja", "Survei pengguna", "RBAC dan ekspor data", "Pengaduan publik dan tindak lanjut", "Notifikasi real-time"], 2025],
-    ["Inventori Distribusi", "Gudang dan distribusi produk", "Web", "#c94f16", "📦",
-      "Backend untuk inventori, operasional gudang, dan distribusi produk.",
-      "Golang,PostgreSQL,Redis,Docker,Apache Kafka",
-      ["Pelacakan stok", "Operasional gudang", "Distribusi produk", "Update stok real-time via Kafka", "RBAC", "Akses data cepat dengan Redis"], 2024],
-    ["Transaksi Keuangan", "Transaksi dan rekonsiliasi", "Web", "#0f766e", "💳",
-      "Sistem untuk mengelola akun, transaksi, dan catatan keuangan.",
-      "Java,Spring Boot,PostgreSQL,Redis",
-      ["Manajemen akun", "Autentikasi yang aman", "Transfer dana", "Riwayat transaksi", "Database transaction", "Rekonsiliasi otomatis"], 2024],
-    ["Dokumen AI", "Manajemen dokumen dengan RAG", "Web", "#1d4ed8", "🤖",
-      "Sistem dokumen untuk mempermudah pencarian dan pengambilan informasi.",
-      "Python,FastAPI,PostgreSQL,RAG",
-      ["Manajemen dokumen", "Pemrosesan dokumen", "Pencarian semantik", "Tanya jawab berbantuan AI", "RESTful API yang aman"], 2024],
-    ["Monitoring Real-Time", "Pemantauan operasional", "Web", "#8a6200", "📡",
-      "Platform untuk memantau aktivitas operasional dan kejadian sistem secara real-time.",
-      "Golang,Redis,PostgreSQL,Apache Kafka,WebSocket",
-      ["Pemrosesan event-driven", "Dashboard real-time", "Notifikasi otomatis", "Pelacakan data historis", "Komunikasi WebSocket"], 2023],
-    ["E-commerce SVR", "Toko online dengan prediksi stok", "Web", "#9d2a7a", "📈",
-      "Aplikasi e-commerce dengan peramalan stok menggunakan Support Vector Regression.",
-      "Laravel,SVR",
-      ["Toko online", "Peramalan stok", "Model Support Vector Regression"], 2025],
-    ["Gudang CI/CD", "Backend gudang dan distribusi", "Web", "#3f6212", "🚚",
-      "Backend manajemen gudang dan distribusi dengan pipeline CI/CD otomatis.",
-      "NestJS,PostgreSQL,Redis,Docker,CI/CD",
-      ["Manajemen gudang", "Manajemen distribusi", "Pipeline CI/CD otomatis", "Layanan dalam Docker"], 2023],
-    ["Monitoring Koi", "Kualitas air kolam koi", "Mobile", "#0369a1", "🐟",
-      "Sistem web dan mobile yang memantau kualitas air kolam koi dengan sensor IoT dan AI.",
-      "IoT,AI,Web,Mobile",
-      ["Sensor IoT", "Pantau kualitas air", "Analisis AI", "Akses lewat web dan mobile"], 2023],
-  ];
+      ["Manajemen tiket dukungan IT", "Inventaris aset perangkat keras", "Pencatatan riwayat pemeliharaan", "Hak akses berbasis peran (RBAC)", "Dashboard permintaan dukungan", "Monitoring kondisi aset dan pemeliharaan"], 2026],
+    ["SPI Internal Oversight System", "Sistem pengawasan internal", "Web & Mobile", "#b8252d", "🛡️",
+    "Aplikasi web dan mobile untuk pengelolaan dokumen pengawasan, pencatatan kecelakaan kerja, survei, serta pengaduan masyarakat dan monitoring tindak lanjut kasus.",
+    "Laravel,MySQL,Flutter,REST API",
+    [
+      "Manajemen dokumen pengawasan",
+      "Pencatatan kecelakaan kerja",
+      "Pengelolaan data survei",
+      "Role-Based Access Control (RBAC)",
+      "Ekspor data",
+      "Pengaduan masyarakat",
+      "Monitoring tindak lanjut kasus",
+      "Notifikasi real-time"
+    ], 2025],
+
+  ["Inventory & Distribution Management System", "Inventaris dan distribusi produk", "Web Backend", "#c94f16", "📦",
+    "Sistem backend untuk mengelola inventaris, operasional gudang, dan distribusi produk dengan dukungan pembaruan stok secara real-time.",
+    "Golang,PostgreSQL,Redis,Docker,Apache Kafka",
+    [
+      "Manajemen inventaris barang",
+      "Operasional gudang",
+      "Manajemen distribusi produk",
+      "RESTful API",
+      "Pelacakan stok barang",
+      "Role-Based Access Control (RBAC)",
+      "Pembaruan stok real-time menggunakan Kafka",
+      "Optimasi akses data menggunakan Redis"
+    ], 2024],
+
+  ["Financial Transaction & Reconciliation System", "Transaksi keuangan dan rekonsiliasi", "Web Backend", "#0f766e", "💳",
+    "Sistem backend untuk mengelola akun, transaksi keuangan, transfer dana, dan pencatatan keuangan dengan proses rekonsiliasi otomatis.",
+    "Java,Spring Boot,PostgreSQL,Redis",
+    [
+      "Manajemen akun",
+      "Autentikasi yang aman",
+      "Transfer dana",
+      "Riwayat transaksi",
+      "Database transaction management",
+      "Rekonsiliasi transaksi otomatis"
+    ], 2024],
+
+  ["AI-Powered Document Management", "Manajemen dokumen berbasis AI", "Web", "#1d4ed8", "🤖",
+    "Sistem manajemen dokumen berbasis AI untuk mempermudah pencarian dan pengambilan informasi melalui pemrosesan dokumen, semantic search, dan teknologi RAG.",
+    "Python,FastAPI,PostgreSQL,RAG",
+    [
+      "Manajemen dokumen digital",
+      "Pemrosesan dokumen",
+      "Semantic search",
+      "Pencarian informasi berbasis AI",
+      "AI-assisted question answering",
+      "RESTful API yang aman"
+    ], 2024],
+
+  ["Real-Time Operational Monitoring Platform", "Monitoring aktivitas operasional", "Web", "#8a6200", "📡",
+    "Platform monitoring untuk memantau aktivitas operasional dan kejadian sistem secara real-time dengan pemrosesan event dan pelacakan data historis.",
+    "Golang,Redis,PostgreSQL,Apache Kafka,WebSocket",
+    [
+      "Monitoring aktivitas operasional",
+      "Pemantauan event sistem",
+      "Event-driven processing",
+      "Dashboard real-time",
+      "Notifikasi otomatis",
+      "Pelacakan data historis",
+      "Komunikasi real-time menggunakan WebSocket"
+    ], 2023],
+
+  ["E-Commerce with SVR Stock Forecasting", "E-commerce dan prediksi persediaan", "Web", "#9d2a7a", "📈",
+    "Aplikasi e-commerce yang mengintegrasikan metode Support Vector Regression (SVR) untuk melakukan prediksi persediaan stok barang.",
+    "Laravel,Machine Learning,SVR",
+    [
+      "Aplikasi e-commerce",
+      "Pengelolaan produk",
+      "Prediksi persediaan stok",
+      "Implementasi Support Vector Regression (SVR)"
+    ], 2025],
+
+  ["Warehouse & Distribution Management", "Manajemen gudang dan distribusi", "Web Backend", "#3f6212", "🚚",
+    "Sistem backend untuk mengelola operasional gudang dan distribusi barang dengan dukungan pipeline Continuous Integration dan Continuous Deployment.",
+    "NestJS,PostgreSQL,Redis,Docker,CI/CD",
+    [
+      "Manajemen operasional gudang",
+      "Manajemen distribusi barang",
+      "Backend REST API",
+      "Database PostgreSQL",
+      "Caching menggunakan Redis",
+      "Containerization menggunakan Docker",
+      "Otomatisasi pipeline CI/CD"
+    ], 2023],
+
+  ["Koi Farm Water Quality Monitoring", "Monitoring kualitas air kolam koi", "Web & Mobile", "#0369a1", "🐟",
+    "Sistem monitoring kualitas air kolam ikan koi menggunakan sensor IoT dan AI yang dapat diakses melalui aplikasi website dan mobile.",
+    "IoT Sensors,AI,Website,Mobile",
+    [
+      "Integrasi sensor IoT",
+      "Monitoring kualitas air kolam",
+      "Pemantauan kondisi air",
+      "Analisis berbasis AI",
+      "Aplikasi monitoring website",
+      "Aplikasi monitoring mobile"
+    ], 2023]
+];
+  
 
   const lama = [...semua];
   if (!TAMPILKAN_CONTOH) lama.forEach((c) => c.remove());
 
-  const kotak = (x, y, w, h, f, r = 10) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`;
-  const teks = (x, y, t, u = 11, f = "#1b1838", b = 600) => `<text x="${x}" y="${y}" font-size="${u}" font-weight="${b}" fill="${f}">${t}</text>`;
-  function mockup(nama, warna, fitur, hp) {
-    if (hp) return `<svg class="shot" viewBox="0 0 240 480" role="img" aria-label="Ilustrasi ${nama}" font-family="Instrument Sans,sans-serif">
-      ${kotak(0, 0, 240, 480, "#05040d", 36)}${kotak(8, 8, 224, 464, "#f6f5fb", 30)}${kotak(8, 8, 224, 92, warna, 30)}${kotak(85, 16, 70, 18, "#05040d", 9)}
-      ${teks(24, 78, nama, 16, "#fff", 700)}${fitur.slice(0, 5).map((f, i) => {
-        const y = 116 + i * 68;
-        return kotak(20, y, 200, 56, "#fff", 14) + kotak(30, y + 12, 32, 32, warna, 10) + teks(70, y + 25, f.slice(0, 24), 10) + kotak(70, y + 35, 100 - i * 10, 6, "#dedbea", 3);
-      }).join("")}</svg>`;
-    return `<svg class="shot" viewBox="0 0 600 380" role="img" aria-label="Ilustrasi ${nama}" font-family="Instrument Sans,sans-serif">
-      ${kotak(0, 0, 600, 380, "#f6f5fb", 16)}${kotak(0, 0, 150, 380, "#1b1838", 16)}${teks(16, 34, nama, 13, "#fff", 700)}${kotak(10, 56, 130, 28, warna, 8)}
-      ${fitur.slice(0, 5).map((f, i) => teks(18, 74 + i * 36, f.slice(0, 20), 10, "#fff", 500)).join("")}
-      ${[0, 1, 2].map((i) => {
-        const x = 166 + i * 142;
-        return kotak(x, 18, 130, 76, "#fff") + kotak(x + 12, 30, 22, 22, warna, 7) + kotak(x + 12, 64, 80, 8, "#1b1838", 4) + kotak(x + 12, 78, 50, 6, "#dedbea", 3);
-      }).join("")}
-      ${kotak(166, 108, 414, 140, "#fff")}${[40, 62, 52, 78, 66, 90, 74, 104, 92, 112].map((h, i) => kotak(184 + i * 39, 232 - h, 22, h, warna, 5)).join("")}
-      ${kotak(166, 262, 414, 102, "#fff")}${fitur.slice(0, 3).map((f, i) => {
-        const y = 280 + i * 29;
-        return kotak(180, y, 16, 16, warna, 8) + teks(206, y + 12, f) + kotak(500, y + 3, 64, 11, "#dcf5ea", 5);
-      }).join("")}</svg>`;
-  }
+  // Tempat kosong untuk proyek yang belum punya gambar (tanpa tulisan)
+  const KOSONG = `<svg class="shot" viewBox="0 0 600 380" aria-hidden="true"></svg>`;
 
   const chips = (a) => a.map((t) => `<span>${t}</span>`).join("");
   const baru = P.map(([nama, jenis, kat, warna, ikon, desk, tek, fitur, th]) => {
@@ -78,7 +132,7 @@
     el.style.setProperty("--c", warna);
     el.dataset.kat = kat;
     el.innerHTML = `<button class="front" aria-expanded="false"><span class="pic">
-      ${mockup(nama, warna, fitur, kat === "Mobile")}<img class="cover" src="../images/${file}-1.png" alt="" onerror="this.remove()">
+      ${KOSONG}<img class="cover" src="${GAMBAR[nama]?.[0] ?? `../images/${file}-1.png`}" alt="" onerror="this.remove()">
       </span><strong>${nama}</strong><small>${jenis}</small></button>
       <div class="detail"><h3>${nama}</h3><p>${desk}</p>
       <div class="chips">${chips(tech)}</div><button class="btn y more">Lihat detail</button></div>`;
@@ -170,27 +224,36 @@
     rootMargin: "-45% 0px -50% 0px",
   }).observe(sec);
 
-  // ===== Petunjuk ukuran gambar (hilang otomatis kalau gambar sudah ada) =====
+  // ===== Gambar proyek tanpa garis tepi dan tanpa keterangan =====
+  document.head.insertAdjacentHTML("beforeend", `<style>
+    .pic, .pic *{border:0 !important;outline:0 !important;box-shadow:none !important}
+    .slide > .shot,.slide > em{display:none !important}
+  </style>`);
+
+  const galeriLama = buildGallery;
+  buildGallery = (nama, gbr) => {
+    galeriLama(nama, gbr);
+    const khusus = GAMBAR[nama];
+    if (!khusus) return;
+    const kecil = pop.querySelectorAll(".thumbs img");
+    slides.forEach((s, i) => {
+      s.querySelector("img").src = khusus[i];
+      kecil[i].src = khusus[i];
+    });
+  };
+
+  // ===== Petunjuk ukuran sertifikat (hanya saat diperbesar dan gambar belum ada) =====
   document.head.insertAdjacentHTML("beforeend", `<style>
     .uk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;padding:1rem;text-align:center;
       border:2px dashed #ffd34e;border-radius:16px;background:#201a4a;color:#fff;font-size:.85rem;overflow-wrap:anywhere}
     .uk b{font:800 clamp(1.4rem,4vw,2.2rem) "Bricolage Grotesque",sans-serif;color:#ffd34e}
-    .slide .uk{position:absolute;inset:0}
-    .slide > .shot,.slide > em,.slide:has(img) > .uk{display:none}
     .sr > .uk{display:none}
     #zoom .sr > .uk{display:flex;grid-column:1/-1;width:100%;aspect-ratio:1754/1240}
     #zoom .sr:has(img) > .uk{display:none}
   </style>`);
-  const petunjuk = (ukuran, file) =>
-    `<div class="uk"><b>${ukuran} px</b><span>Taruh gambar di:</span><span>../images/${file}</span></div>`;
-  const galeriLama = buildGallery;
-  buildGallery = (nama, gbr) => {
-    galeriLama(nama, gbr);
-    const file = nama.toLowerCase().replace(/\s+/g, "-");
-    slides.forEach((s, i) => s.insertAdjacentHTML("afterbegin", petunjuk("1600 × 1000", `${file}-${i + 1}.png`)));
-  };
   sec.querySelectorAll(".sr").forEach((b, i) =>
-    b.insertAdjacentHTML("beforeend", petunjuk("1754 × 1240", `sertifikat-${i + 1}.png`)),
+    b.insertAdjacentHTML("beforeend",
+      `<div class="uk"><b>1754 × 1240 px</b><span>Taruh gambar di:</span><span>../images/sertifikat-${i + 1}.png</span></div>`),
   );
 
   // ===== IPK (tepat setelah tampilan awal) =====
@@ -265,7 +328,7 @@
     #certificates .md b{border-color:#fff}
   </style>`);
 
-    // ===== Stack Teknologi: baris kategori + ikon =====
+  // ===== Stack Teknologi: baris kategori + ikon =====
   document.head.insertAdjacentHTML("beforeend", `<style>
     #skills .st{display:none}
     .tk{max-width:1180px;margin:2rem auto 0;display:grid;gap:1rem}

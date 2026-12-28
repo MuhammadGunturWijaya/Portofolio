@@ -5,6 +5,9 @@
       "firebase.json",
       "**/.*",
       "**/node_modules/**"
+    ],
+    "redirects": [
+      { "source": "/", "destination": "/porto/portof.html", "type": 302 }
     ]
   }
 }
