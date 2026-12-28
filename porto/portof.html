@@ -1352,6 +1352,76 @@
           animation: none;
         }
       }
+      /* === Animasi menu HP === */
+@media (max-width: 900px) {
+  /* Garis tiga digambar dengan CSS supaya bisa berubah jadi X */
+  .burger {
+    position: relative;
+    width: 40px;
+    height: 36px;
+    font-size: 0;
+    background: linear-gradient(#fff, #fff) center / 22px 2px no-repeat;
+    transition: background-size 0.25s;
+  }
+  .burger::before,
+  .burger::after {
+    content: "";
+    position: absolute;
+    left: 9px;
+    top: 17px;
+    width: 22px;
+    height: 2px;
+    border-radius: 2px;
+    background: #fff;
+    transition: transform 0.3s;
+  }
+  .burger::before { transform: translateY(-7px); }
+  .burger::after  { transform: translateY(7px); }
+  .bar.open .burger { background-size: 0 2px; }
+  .bar.open .burger::before { transform: rotate(45deg); }
+  .bar.open .burger::after  { transform: rotate(-45deg); }
+
+  /* Menu membuka dan menutup dengan halus */
+  .bar .menu {
+    display: flex;
+    max-height: 0;
+    padding-top: 0;
+    overflow: hidden;
+    opacity: 0;
+    visibility: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease, opacity 0.3s, visibility 0.4s;
+  }
+  .bar.open .menu {
+    max-height: 420px;
+    padding-top: 0.6rem;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  /* Isi menu muncul satu per satu */
+  .bar .menu a {
+    opacity: 0;
+    translate: -16px 0;
+    transition: opacity 0.25s, translate 0.3s, background 0.2s;
+  }
+  .bar.open .menu a {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .bar.open .menu a:nth-child(1) { transition-delay: 0.05s; }
+  .bar.open .menu a:nth-child(2) { transition-delay: 0.1s; }
+  .bar.open .menu a:nth-child(3) { transition-delay: 0.15s; }
+  .bar.open .menu a:nth-child(4) { transition-delay: 0.2s; }
+  .bar.open .menu a:nth-child(5) { transition-delay: 0.25s; }
+  .bar.open .menu a:nth-child(6) { transition-delay: 0.3s; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .burger, .burger::before, .burger::after,
+  .bar .menu, .bar .menu a {
+    transition: none !important;
+  }
+}
     </style>
   </head>
   <body>
